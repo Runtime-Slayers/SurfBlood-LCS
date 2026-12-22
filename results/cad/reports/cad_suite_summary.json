@@ -1,0 +1,298 @@
+{
+  "cad01": {
+    "id": "CAD-01",
+    "name": "Helical ABF Microrobot (native \u00b5m)",
+    "valid": true,
+    "volume_um3": 107.28,
+    "surface_area_um2": 238.41,
+    "ni_ti_coating_vol_um3": 35.76,
+    "n_triangles": 2424,
+    "clearance_12um": 0.417,
+    "clearances": [
+      {
+        "vessel_d_um": 8.0,
+        "clearance_ratio": 0.625,
+        "status": "TIGHT"
+      },
+      {
+        "vessel_d_um": 12.0,
+        "clearance_ratio": 0.417,
+        "status": "SAFE"
+      },
+      {
+        "vessel_d_um": 20.0,
+        "clearance_ratio": 0.25,
+        "status": "SAFE"
+      },
+      {
+        "vessel_d_um": 40.0,
+        "clearance_ratio": 0.125,
+        "status": "SAFE"
+      },
+      {
+        "vessel_d_um": 100.0,
+        "clearance_ratio": 0.05,
+        "status": "SAFE"
+      }
+    ],
+    "pareto_opt": {
+      "pitch_um": 8.0,
+      "turns": 2.0,
+      "helix_len_um": 16.0,
+      "pitch_angle_deg": 56.2,
+      "speed_proxy_um_s": 2760.4,
+      "drag_torque_pNm": 0.0018,
+      "efficiency_proxy": 15372.728,
+      "cr_12um_vessel": 0.417
+    },
+    "stepout_band": [
+      {
+        "m_Nm_per_T": 1e-15,
+        "f_stepout_hz_at_4mT": 0.2
+      },
+      {
+        "m_Nm_per_T": 5e-15,
+        "f_stepout_hz_at_4mT": 0.8
+      },
+      {
+        "m_Nm_per_T": 1e-14,
+        "f_stepout_hz_at_4mT": 1.6
+      },
+      {
+        "m_Nm_per_T": 5e-14,
+        "f_stepout_hz_at_4mT": 8.1
+      },
+      {
+        "m_Nm_per_T": 1e-13,
+        "f_stepout_hz_at_4mT": 16.2
+      }
+    ]
+  },
+  "cad02": {
+    "id": "CAD-02",
+    "name": "Murray's-Law Bifurcation Chip & PDMS Mold",
+    "valid": true,
+    "healthy_priming_vol_uL": 72.86,
+    "mold_complementarity_err": 0.0,
+    "wall_thickness_ok": true,
+    "variants": {
+      "healthy": {
+        "priming_vol_uL": 72.86,
+        "n_triangles": 2504,
+        "valid": true,
+        "R_parent_Pa_s_m3": 248679598.6,
+        "R_daughter_Pa_s_m3": 751959986.2,
+        "files": {
+          "stl": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/models/cad02_bifurcation_healthy_fluid.stl",
+          "glb": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/models/cad02_bifurcation_healthy_fluid.glb"
+        }
+      },
+      "stenosis_50": {
+        "priming_vol_uL": 71.35,
+        "n_triangles": 2504,
+        "valid": true,
+        "R_parent_Pa_s_m3": 248679598.6,
+        "R_daughter_Pa_s_m3": 751959986.2,
+        "files": {
+          "stl": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/models/cad02_bifurcation_stenosis_50_fluid.stl",
+          "glb": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/models/cad02_bifurcation_stenosis_50_fluid.glb"
+        }
+      },
+      "aneurysm_saccular": {
+        "priming_vol_uL": 82.73,
+        "n_triangles": 2888,
+        "valid": true,
+        "R_parent_Pa_s_m3": 248679598.6,
+        "R_daughter_Pa_s_m3": 751959986.2,
+        "files": {
+          "stl": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/models/cad02_bifurcation_aneurysm_saccular_fluid.stl",
+          "glb": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/models/cad02_bifurcation_aneurysm_saccular_fluid.glb"
+        }
+      }
+    }
+  },
+  "cad03": {
+    "id": "CAD-03",
+    "name": "Extruded DRIVE Retinal Capillary Phantom",
+    "source_tag": "SYNTHETIC_FALLBACK",
+    "valid": true,
+    "connected_components": 1,
+    "priming_vol_uL": 46.67,
+    "total_length_mm": 55.54,
+    "min_channel_width_mm": 0.745,
+    "poiseuille_dp_Pa": 64.0
+  },
+  "cad04": {
+    "id": "CAD-04",
+    "name": "8-Coil OctoMag-Style Rig + Helmholtz Mode",
+    "valid": true,
+    "n_triangles": 5440,
+    "volume_mm3": 502991.7,
+    "collision_audit": {
+      "overlaps": 0,
+      "min_roi_clearance_mm": 40.0,
+      "min_objective_clearance_mm": 25.2,
+      "min_coil_to_coil_clearance_mm": 38.0,
+      "passed": true,
+      "checks": [
+        {
+          "pair": "Coil_0_vs_ROI",
+          "clearance_mm": 40.0,
+          "ok": true
+        },
+        {
+          "pair": "Coil_0_vs_Objective",
+          "clearance_mm": 25.2,
+          "ok": true
+        },
+        {
+          "pair": "Coil_1_vs_ROI",
+          "clearance_mm": 40.0,
+          "ok": true
+        },
+        {
+          "pair": "Coil_1_vs_Objective",
+          "clearance_mm": 25.2,
+          "ok": true
+        },
+        {
+          "pair": "Coil_2_vs_ROI",
+          "clearance_mm": 40.0,
+          "ok": true
+        },
+        {
+          "pair": "Coil_2_vs_Objective",
+          "clearance_mm": 25.2,
+          "ok": true
+        },
+        {
+          "pair": "Coil_3_vs_ROI",
+          "clearance_mm": 40.0,
+          "ok": true
+        },
+        {
+          "pair": "Coil_3_vs_Objective",
+          "clearance_mm": 25.2,
+          "ok": true
+        },
+        {
+          "pair": "Coil_4_vs_ROI",
+          "clearance_mm": 40.0,
+          "ok": true
+        },
+        {
+          "pair": "Coil_4_vs_Objective",
+          "clearance_mm": 74.2,
+          "ok": true
+        },
+        {
+          "pair": "Coil_5_vs_ROI",
+          "clearance_mm": 40.0,
+          "ok": true
+        },
+        {
+          "pair": "Coil_5_vs_Objective",
+          "clearance_mm": 74.2,
+          "ok": true
+        },
+        {
+          "pair": "Coil_6_vs_ROI",
+          "clearance_mm": 40.0,
+          "ok": true
+        },
+        {
+          "pair": "Coil_6_vs_Objective",
+          "clearance_mm": 74.2,
+          "ok": true
+        },
+        {
+          "pair": "Coil_7_vs_ROI",
+          "clearance_mm": 40.0,
+          "ok": true
+        },
+        {
+          "pair": "Coil_7_vs_Objective",
+          "clearance_mm": 74.2,
+          "ok": true
+        }
+      ]
+    }
+  },
+  "cad05": {
+    "id": "CAD-05",
+    "freecad_rpc_status": "SKIPPED (RPC offline \u2014 analytical fallback executed)",
+    "macro_path": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/models/cad05_freecad_fem_macro.py",
+    "bracket_load_N": 12.79,
+    "tip_deflection_mm": 0.011,
+    "max_bending_stress_MPa": 1.89,
+    "yield_strength_MPa": 276.0,
+    "safety_factor": 146.2,
+    "est_temp_forced_air_30pct_C": 52.4,
+    "temp_margin_ok": false
+  },
+  "emag": {
+    "helmholtz_verification": {
+      "B_magpylib_mT": 1.798353,
+      "B_analytical_mT": 1.798353,
+      "rel_error_pct": 0.0,
+      "passed_0p5pct": true
+    },
+    "B_center_mT": 4.0,
+    "uniformity_100mm_pct": 52.75,
+    "uniformity_20mm_pct": 98.62,
+    "mean_grad_T_m": 0.1223,
+    "I_opt_A": [
+      11.839,
+      -11.839,
+      -11.839,
+      11.839,
+      16.743,
+      0.0,
+      -16.743,
+      -0.0
+    ],
+    "I_peak_A": 16.743,
+    "J_density_A_mm2": 20.49,
+    "R_coil_20C_ohm": 0.915,
+    "R_coil_75C_ohm": 1.112,
+    "P_total_20C_W": 1025.54,
+    "P_total_75C_W": 1247.21,
+    "L_coil_est_mH": 2.425,
+    "V_peak_1kHz_V": 255.8
+  },
+  "gmsh": {
+    "healthy": {
+      "msh_path": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/meshes/cad02_healthy.msh",
+      "n_nodes": 934,
+      "n_tetrahedra": 3011,
+      "min_scaled_jacobian": 0.2681,
+      "p5_scaled_jacobian": 0.4947,
+      "median_scaled_jacobian": 0.8174,
+      "max_skewness": 0.7319,
+      "median_skewness": 0.1826,
+      "all_positive_jacobian": true
+    },
+    "stenosis_50": {
+      "msh_path": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/meshes/cad02_stenosis_50.msh",
+      "n_nodes": 934,
+      "n_tetrahedra": 3011,
+      "min_scaled_jacobian": 0.2681,
+      "p5_scaled_jacobian": 0.4947,
+      "median_scaled_jacobian": 0.8174,
+      "max_skewness": 0.7319,
+      "median_skewness": 0.1826,
+      "all_positive_jacobian": true
+    },
+    "aneurysm_saccular": {
+      "msh_path": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/meshes/cad02_aneurysm_saccular.msh",
+      "n_nodes": 1038,
+      "n_tetrahedra": 3562,
+      "min_scaled_jacobian": 0.2972,
+      "p5_scaled_jacobian": 0.4907,
+      "median_scaled_jacobian": 0.816,
+      "max_skewness": 0.7028,
+      "median_skewness": 0.184,
+      "all_positive_jacobian": true
+    }
+  }
+}

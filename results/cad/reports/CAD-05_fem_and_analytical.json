@@ -1,0 +1,12 @@
+{
+  "id": "CAD-05",
+  "freecad_rpc_status": "SKIPPED (RPC offline \u2014 analytical fallback executed)",
+  "macro_path": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/models/cad05_freecad_fem_macro.py",
+  "bracket_load_N": 12.79,
+  "tip_deflection_mm": 0.011,
+  "max_bending_stress_MPa": 1.89,
+  "yield_strength_MPa": 276.0,
+  "safety_factor": 146.2,
+  "est_temp_forced_air_30pct_C": 52.4,
+  "temp_margin_ok": false
+}

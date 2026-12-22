@@ -1,0 +1,5 @@
+mode,B_eff_mT,f_eff_hz,duty_cycle,tau_proxy_ms,peak_dbdt_T_s,vec_rms_dbdt_T_s,scalar_rms_dbdt_T_s,hyp_limit_T_s,util_legacy_20_pct,util_hyp_pct,rel_joule_heat_pct
+Continuous_100pct,4.0,1000.0,1.0,0.5,25.133,25.133,17.772,27.52,125.66,91.33,100.0
+BangBang_30pct_Coast,4.0,1000.0,0.3,0.5,25.133,13.766,9.734,27.52,125.66,91.33,30.0
+VariableThrottle_RL_Proxy,2.8,700.0,0.45,0.714,12.315,8.261,5.842,24.064,61.58,51.18,22.05
+SafeCapped_20Ts_Throttle,3.183,1000.0,0.6,0.5,20.0,15.492,10.954,27.52,100.0,72.67,37.99

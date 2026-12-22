@@ -1,0 +1,35 @@
+{
+  "healthy": {
+    "msh_path": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/meshes/cad02_healthy.msh",
+    "n_nodes": 934,
+    "n_tetrahedra": 3011,
+    "min_scaled_jacobian": 0.2681,
+    "p5_scaled_jacobian": 0.4947,
+    "median_scaled_jacobian": 0.8174,
+    "max_skewness": 0.7319,
+    "median_skewness": 0.1826,
+    "all_positive_jacobian": true
+  },
+  "stenosis_50": {
+    "msh_path": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/meshes/cad02_stenosis_50.msh",
+    "n_nodes": 934,
+    "n_tetrahedra": 3011,
+    "min_scaled_jacobian": 0.2681,
+    "p5_scaled_jacobian": 0.4947,
+    "median_scaled_jacobian": 0.8174,
+    "max_skewness": 0.7319,
+    "median_skewness": 0.1826,
+    "all_positive_jacobian": true
+  },
+  "aneurysm_saccular": {
+    "msh_path": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/meshes/cad02_aneurysm_saccular.msh",
+    "n_nodes": 1038,
+    "n_tetrahedra": 3562,
+    "min_scaled_jacobian": 0.2972,
+    "p5_scaled_jacobian": 0.4907,
+    "median_scaled_jacobian": 0.816,
+    "max_skewness": 0.7028,
+    "median_skewness": 0.184,
+    "all_positive_jacobian": true
+  }
+}

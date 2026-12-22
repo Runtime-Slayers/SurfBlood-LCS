@@ -1,0 +1,119 @@
+# Single Source of Truth for SurfBlood-LCS Parametric CAD, Mesh, EM & Safety Suite
+# Zero Blender — Pure Python OpenCASCADE (build123d) / Gmsh / Magpylib >=6.3
+# Values unverified directly from arXiv:2404.02171v2 PDF are flagged TODO_VERIFY_FROM_PDF.
+
+fluid:
+  density_kg_m3: 1060.0                # Shadden & Taylor (2008), PMC3886852
+  dynamic_viscosity_Pa_s: 0.004        # Newtonian rigid-wall baseline
+  kinematic_viscosity_m2_s: 3.7736e-6  # mu / rho
+
+materials:
+  pdms:
+    density_kg_m3: 965.0
+    refractive_index: 1.41
+    shore_a: 50
+  sla_clear_resin:
+    density_kg_m3: 1120.0
+    min_wall_mm: 1.2
+    min_channel_mm: 0.40
+  cover_glass_1p5:
+    density_kg_m3: 2230.0
+    thickness_mm: 0.17
+  aluminum_6061_t6:
+    density_kg_m3: 2700.0
+    elastic_modulus_GPa: 68.9
+    yield_strength_MPa: 276.0
+    thermal_cond_W_mK: 167.0
+  peek:
+    density_kg_m3: 1320.0
+    elastic_modulus_GPa: 3.6
+    yield_strength_MPa: 95.0
+    thermal_cond_W_mK: 0.25
+  copper_wire:
+    resistivity_20C_ohm_m: 1.68e-8
+    temp_coeff_per_K: 0.00393
+    fill_factor: 0.65
+
+cad01_abf:
+  # Native unit: 1 CAD unit = 1 um (scale_to_mm = 0.001)
+  scale_to_mm: 0.001
+  head_diameter_um: 5.0                # TODO_VERIFY_FROM_PDF
+  neck_length_um: 0.8                  # TODO_VERIFY_FROM_PDF
+  helix_length_um: 12.0                # TODO_VERIFY_FROM_PDF
+  helix_outer_diameter_um: 5.0         # TODO_VERIFY_FROM_PDF
+  helix_pitch_um: 4.0                  # TODO_VERIFY_FROM_PDF (turns = 3.0)
+  helix_turns: 3.0                     # TODO_VERIFY_FROM_PDF
+  filament_radius_um: 0.6              # TODO_VERIFY_FROM_PDF
+  chirality: "right_handed"
+  ni_coating_nm: 100.0                 # Analytic metadata only (do not mesh)
+  ti_coating_nm: 50.0                  # Analytic metadata only
+  magnetic_moment_Nm_per_T: 1.0e-14    # TODO_VERIFY_FROM_PDF (sensitivity band 1e-15..1e-13)
+  vessel_diameters_um: [8.0, 12.0, 20.0, 40.0, 100.0]
+  pitch_sweep_um: [2.5, 3.5, 4.5, 6.0, 8.0]
+  turns_sweep: [2, 3, 4, 5]
+  c_perp_over_c_para: 2.0
+
+cad02_bifurcation:
+  units: "mm"
+  murray_exponent: 3.0
+  parent_diameter_mm: 1.6
+  split_ratio_sym: 0.5
+  split_ratio_asym: 0.65
+  bifurcation_angle_deg: 60.0          # +/- 30 deg
+  inlet_length_mm: 10.0
+  outlet_length_mm: 12.0
+  port_diameter_mm: 1.6
+  chip_length_mm: 44.0
+  chip_width_mm: 28.0
+  chip_height_mm: 7.0
+  cover_glass_pocket_margin_mm: 0.20
+  alignment_hole_d_mm: 3.2             # M3 clearance
+  chamfer_mm: 0.5
+  mold_draft_deg: 2.0
+  stenosis_fraction: 0.50
+  stenosis_length_mm: 3.0
+  aneurysm_dome_radius_mm: 1.35
+
+cad03_retinal_phantom:
+  units: "mm"
+  optical_window_mm: 30.0
+  block_size_mm: 40.0
+  block_height_mm: 5.0
+  min_channel_width_mm: 0.45
+  nominal_inlet_vel_mm_s: 5.0
+  spur_prune_px: 4
+
+cad04_coil_rig:
+  units: "mm"
+  roi_diameter_mm: 100.0
+  fine_roi_diameter_mm: 20.0
+  objective_cyl_d_mm: 34.0
+  objective_z_start_mm: 32.0
+  objective_z_end_mm: 220.0
+  camera_cone_half_angle_deg: 12.0
+  coil_radial_dist_mm: 112.0           # Cleared outside ROI + optical cones
+  coil_inner_d_mm: 44.0
+  coil_outer_d_mm: 74.0
+  coil_length_mm: 36.0
+  turns_per_coil: 240
+  wire_diameter_mm: 1.02               # ~AWG 18
+  helmholtz_radius_mm: 80.0
+  helmholtz_turns: 160
+  target_B_mT: 4.0
+  rotation_freq_hz: 1000.0
+
+em_safety:
+  legacy_normal_dbdt_T_s: 20.0         # AAPM 2002
+  hyperbolic_rb_T_s: 20.0
+  hyperbolic_factor: 0.8
+  hyperbolic_c_ms: 0.36
+  fda_static_adult_T: 8.0              # FDA-2020-D-0957 (21 CFR 892.1000)
+  fda_static_neonate_T: 4.0
+  fda_wb_sar_W_kg: 4.0
+  fda_head_sar_W_kg: 3.2
+  icnirp_rf_min_hz: 100000.0           # 1 kHz sits BELOW RF SAR regime!
+  icnirp_local_temp_C: 41.0
+  ambient_lab_C: 22.0
+  r_th_natural_C_W: 2.2
+  r_th_forced_air_C_W: 0.65
+  r_th_water_cooled_C_W: 0.18

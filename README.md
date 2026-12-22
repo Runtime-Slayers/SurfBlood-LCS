@@ -133,28 +133,32 @@ flowchart LR
 
 ---
 
-## 3. Blender-Free 3D CAD & Electromagnetic Simulations (`OUT-44`–`OUT-52`)
+## 3. Blender-Free 3D CAD, Real Gmsh v4.1 & Magpylib v6.3 Suite (`CAD-01`–`CAD-05`)
 
-> **Zero Blender dependency.** All assemblies are generated programmatically in pure Python (`src/microrl_lcs/cad/`) with parametric dimensions in `configs/cad_coil_safety.yaml`. Interactive rotatable 3D STL viewers (`Plotly Mesh3d`) live inside Tab 6 of `app/Home.py`, and exact OpenCASCADE `.step` export activates automatically when the optional `build123d` extra is installed.
+> **Zero Blender dependency.** Run `python scripts/run_cad_suite.py --stage all` to regenerate all 5 parametric assemblies, real **Gmsh v4.1 (`5.0.0`)** apex-refined tetrahedral CFD meshes, **Magpylib v6.3** (`0.0000%` Helmholtz analytical error!), 3 physics animations, dimensioned 4-view blueprints, and the self-contained interactive browser dashboard **[`results/cad/cad_showcase.html`](results/cad/cad_showcase.html)** (with a live JavaScript `dB/dt` & Joule Heat calculator!). Also run `streamlit run app/cad_page.py`.
 
-![4-Panel Blender-Free Parametric 3D CAD Showcase](results/figures/CAD_4panel_solid_showcase.png)
+| CAD ID | Assembly | Validation & Real Engineering Metrics | Interactive / File Links |
+| --- | --- | --- | --- |
+| **CAD-01** | Helical ABF Microrobot (native `µm` scale) | `valid=True`, Vol=`107.28 µm³`, `CR@12µm=0.417` (**SAFE**), 20-config RFT sweep | [`cad01_abf_default.glb`](results/cad/models/cad01_abf_default.glb) • [`Blueprint`](results/cad/blueprints/OUT-44_cad01_abf_blueprint.png) |
+| **CAD-02** | Murray Bifurcation Chip, PDMS Mold & 3 Variants | `valid=True`, `72.86 µL`, Mold Err=`0.0`, **Gmsh 5.0**: `3,011` healthy / `3,562` aneurysm tets (all `detJac > 0`) | [`healthy.msh`](results/cad/meshes/cad02_healthy.msh) • [`Blueprint`](results/cad/blueprints/OUT-46_cad02_chip_and_mold_blueprint.png) |
+| **CAD-03** | Extruded DRIVE Retinal Capillary Phantom | `valid=True`, `1` connected component, `46.67 µL` `[SYNTHETIC_FALLBACK]` | [`3D HTML`](results/cad/interactive/cad03_drive_phantom_3d.html) • [`Blueprint`](results/cad/blueprints/OUT-47_cad03_drive_phantom_blueprint.png) |
+| **CAD-04** | 8-Coil OctoMag-Style Rig + Helmholtz Pair | **`0` ROI/objective/coil overlaps**, **Helmholtz err=`0.0000%`**, `P_75C=1,247.2 W` continuous | [`3D Magpylib HTML`](results/cad/interactive/OUT-50_emag_magpylib_bfield_3d.html) • [`Blueprint`](results/cad/blueprints/OUT-48_cad04_coil_rig_blueprint.png) |
+| **CAD-05** | Coil-Frame Structural & Thermal Audit | RPC offline → analytical fallback: Al 6061-T6 **`SF=146.2×`**; forced-air 30% duty `52.4°C > 41°C` (**proves water cooling or variable-throttle RL is mandatory!**) | [`cad05_freecad_fem_macro.py`](results/cad/models/cad05_freecad_fem_macro.py) • [`BOM`](results/cad/bom_and_validation.md) |
 
-| CAD ID | Assembly | File (`.stl` / `.msh`) | Triangles | Key Engineering Output |
-| --- | --- | --- | ---: | --- |
-| **CAD-01** | Helical ABF Microrobot (1000× demo scale) | [`cad_abf_microrobot_assembly.stl`](results/cad/cad_abf_microrobot_assembly.stl) | 1,792 | Spherical head + helical tail; pitch×drag trade-off (`OUT-45`) |
-| **CAD-02** | Murray's-Law Bifurcation Chip & PDMS Mold | [`cad_bifurcation_chip_and_mold.stl`](results/cad/cad_bifurcation_chip_and_mold.stl) | 892 | Internal fluid volume & mesh QA (`OUT-49`) |
-| **CAD-03** | Extruded DRIVE Retinal Capillary Phantom | [`cad_drive_retinal_phantom.stl`](results/cad/cad_drive_retinal_phantom.stl) | 1,452 | Priming volume (µL) & channel connectivity |
-| **CAD-04** | 3-Axis Helmholtz / 8-Coil Manipulation Rig | [`cad_coil_rig_assembly.stl`](results/cad/cad_coil_rig_assembly.stl) | 6,528 | 100 mm ROI field: **10.572 mT**, **93.36%** uniformity (`OUT-50`) |
-| **CAD-05** | Optional FreeCAD Structural & Thermal Macro | [`cad05_freecad_fem_macro.py`](results/cad/cad05_freecad_fem_macro.py) | — | Non-blocking FreeCAD 1.1 FEM hook |
-
-| Individual Solid CAD Renders | Electromagnetic & Safety Simulations |
+### Dimensioned 4-View Blueprints & Physics Animations
+| Blueprint | Animation |
 | :---: | :---: |
-| ![CAD-01 ABF](results/figures/OUT-44_cad_abf_microrobot_assembly.png) | ![OUT-45 Pitch Drag](results/figures/OUT-45_cad_abf_pitch_drag_tradeoff.png) |
-| ![CAD-02 Bifurcation Chip](results/figures/OUT-46_cad_bifurcation_chip_and_mold.png) | ![OUT-49 Mesh QA](results/figures/OUT-49_cad_gmsh_mesh_quality_report.png) |
-| ![CAD-03 DRIVE Phantom](results/figures/OUT-47_cad_drive_retinal_phantom.png) | ![OUT-50 Magpylib 3D Field](results/figures/OUT-50_emag_magpylib_bfield_3d_slices.png) |
-| ![CAD-04 Coil Rig](results/figures/OUT-48_cad_coil_rig_assembly.png) | ![OUT-51 dB/dt Audit](results/figures/OUT-51_safety_dbdt_fda_icnirp_audit.png) |
+| ![CAD-01 Blueprint](results/cad/blueprints/OUT-44_cad01_abf_blueprint.png) | ![CAD-01 Corkscrew Swim](results/cad/animations/cad01_abf_corkscrew_swim.gif) |
+| ![CAD-02 Bifurcation Variants](results/cad/blueprints/OUT-46_cad02_chip_and_mold_blueprint.png) | ![CAD-02 Exploded Assembly](results/cad/animations/cad02_chip_exploded_view.gif) |
+| ![CAD-04 8-Coil Blueprint](results/cad/blueprints/OUT-48_cad04_coil_rig_blueprint.png) | ![CAD-04 Rotating B-Field](results/cad/animations/cad04_rotating_bfield_rig.gif) |
 
-![OUT-52 Coil Joule Thermal Margin](results/figures/OUT-52_safety_joule_heat_and_coil_fem.png)
+### Quantitative Mesh, Electromagnetic & Safety Audits
+| Real Gmsh v4.1 Mesh Quality (`OUT-49`) | Magpylib v6.3 8-Coil Field (`OUT-50`) |
+| :---: | :---: |
+| ![OUT-49 Gmsh Quality](results/cad/plots/OUT-49_cad02_gmsh_mesh_quality.png) | ![OUT-50 Magpylib Slices](results/cad/plots/OUT-50_emag_bfield_slices.png) |
+| ![OUT-45 RFT Sweep](results/cad/plots/OUT-45_cad01_pitch_turns_tradeoff.png) | ![OUT-51 dB/dt 4-Mode Audit](results/cad/plots/OUT-51_safety_dbdt_fda_icnirp_audit.png) |
+
+![OUT-52 Coil Thermal Margin](results/cad/plots/OUT-52_safety_joule_heat_thermal.png)
 
 ---
 

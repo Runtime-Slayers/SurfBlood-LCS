@@ -1,0 +1,34 @@
+{
+  "helmholtz_verification": {
+    "B_magpylib_mT": 1.798353,
+    "B_analytical_mT": 1.798353,
+    "rel_error_pct": 0.0,
+    "passed_0p5pct": true
+  },
+  "B_center_mT": 4.0,
+  "uniformity_100mm_pct": 52.75,
+  "uniformity_20mm_pct": 98.62,
+  "mean_grad_T_m": 0.1223,
+  "I_opt_A": [
+    11.839,
+    -11.839,
+    -11.839,
+    11.839,
+    16.743,
+    0.0,
+    -16.743,
+    -0.0
+  ],
+  "I_peak_A": 16.743,
+  "J_density_A_mm2": 20.49,
+  "R_coil_20C_ohm": 0.915,
+  "R_coil_75C_ohm": 1.112,
+  "P_total_20C_W": 1025.54,
+  "P_total_75C_W": 1247.21,
+  "L_coil_est_mH": 2.425,
+  "V_peak_1kHz_V": 255.8,
+  "files": {
+    "slice_png": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/plots/OUT-50_emag_bfield_slices.png",
+    "interactive_html": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/interactive/OUT-50_emag_magpylib_bfield_3d.html"
+  }
+}
