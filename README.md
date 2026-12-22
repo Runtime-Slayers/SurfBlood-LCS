@@ -3,16 +3,162 @@
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Compute: Tesla T4 Verified](https://img.shields.io/badge/GPU%20Runs-Tesla%20T4%20(Colab%20%2B%20Kaggle)-F9AB00?logo=googlecolab&logoColor=white)
-![CAD: OpenCASCADE / No Blender](https://img.shields.io/badge/CAD-build123d%20(No%20Blender)-0284c7)
+![CAD: OpenCASCADE / No Blender](https://img.shields.io/badge/CAD-build123d%20%2F%20STL%20(No%20Blender)-0284c7)
 ![Safety: FDA / ICNIRP dB/dt](https://img.shields.io/badge/Safety-FDA%20%2F%20ICNIRP%20dB%2Fdt-dc2626)
-![Visuals: 55-Image Atlas + GIFs](https://img.shields.io/badge/Visuals-55--Image%20Atlas%20%2B%20GIFs-7c3aed)
+![Visuals: 55-Image Atlas + GIF](https://img.shields.io/badge/Visuals-55--Image%20Atlas%20%2B%20GIF-7c3aed)
 
 ## 1. 30-Second Pitch
-Fighting pulsatile blood flow at full magnetic thrust wastes coil Joule power ($I^2R$), heats windings, and pushes `1 kHz / 4 mT` rotating fields to **25.13 T/s** peak `dB/dt`—exceeding legacy `20 T/s` normal-mode limits and consuming **91.3%** of the first-order `27.52 T/s` hyperbolic normal-mode threshold. **SurfBlood-LCS** teaches magnetic helical microrobots (ABFs) to **surf attracting Lagrangian Coherent Structure (LCS) "space highways"** via **continuous variable-throttle RL (`u ∈ [0, 1]`)**, lowering *both* Joule power and peak `dB/dt` simultaneously.
+Fighting pulsatile blood flow at full magnetic thrust wastes coil Joule power ($I^2R$), heats windings, and pushes `1 kHz / 4 mT` rotating fields to **25.13 T/s** peak `dB/dt`—exceeding legacy `20 T/s` normal-mode limits and consuming **91.3%** of the first-order `27.52 T/s` hyperbolic normal-mode threshold. **SurfBlood-LCS** teaches magnetic helical microrobots (ABFs) to **surf attracting Lagrangian Coherent Structure (LCS) "space highways"** via **continuous variable-throttle RL (`u in [0, 1]`)**, lowering *both* Joule power and peak `dB/dt` simultaneously.
 
 ![SurfBlood-LCS Executive Graphical Abstract](results/figures/atlas_55/FIG-29_graphical_abstract.png)
 
-## 2. Verified Tesla T4 GPU Benchmark Results (`COLAB_FULL_5SEED` + `KAGGLE STAGE-2`)
+---
+
+## 2. System Architecture & Research Flowcharts (Mermaid)
+
+### 2.1 End-to-End SurfBlood-LCS Pipeline
+```mermaid
+flowchart LR
+    A["Clinical Retinal Masks (DRIVE, CHASE_DB1, STARE)"] --> B["Skeletonization & Poiseuille Graph"]
+    A2["Analytical Flows (Double-Gyre, Murray Bifurcation)"] --> C["SI Flow Field Engine (rho=1060, mu=0.004)"]
+    B --> C
+    C --> D["LCS Diagnostics (FTLE, iLE, LAVD, TRA)"]
+    C --> E["RBC Noise (0x-30x) & ABF Actuator (u in 0..1)"]
+    D --> F["Variable-Throttle RL (PPO, SAC, TD3)"]
+    E --> F
+    F --> G["Closed-Loop Neural cFTLE & Autograd Saliency"]
+    F --> H["Pareto, Latency & Step-Out Stress Audits"]
+    I["Blender-Free 3D CAD (CAD-01..CAD-04)"] --> J["Magpylib v6.3 3D Field & Gradient Maps"]
+    J --> K["FDA / AAPM / ICNIRP dB/dt & Thermal Safety"]
+    K --> F
+    G --> L["55-Image Atlas, 7 Study PDFs & 8-Tab App"]
+    H --> L
+```
+
+### 2.2 Variable-Throttle RL & Clinical `dB/dt` Safety Control Loop
+```mermaid
+flowchart TD
+    S["State s_t (pos, goal bearing, flow v, phase, iLE, bwd_FTLE, ridge_dist)"] --> P["Policy Actor (SAC / PPO / TD3)"]
+    P --> A["Continuous Action a_t = (ax, ay) in -1..1"]
+    A --> U["Throttle u = min(1, norm(a_t))"]
+    U --> B["Scale Both B = u * 4 mT and f = u * 1 kHz"]
+    B --> SO["Step-Out Cap (f <= f_stepout) & FIFO Lag Buffer"]
+    SO --> ENV["RK2 Advection + Blood Flow + Heavy-Tailed RBC Kick"]
+    B --> SAF["Compute Peak dB/dt = 2*pi*f*B & Joule Proxy B^2*dt"]
+    SAF --> REW["Reward: progress + arrival - time - lambda_E*B^2 - lambda_pns*excess"]
+    ENV --> REW
+    REW --> P
+    ENV --> S
+```
+
+### 2.3 Microrobot Highway-Surfing Behavior State Machine
+```mermaid
+stateDiagram-v2
+    [*] --> HighwayEntry
+    HighwayEntry --> PassiveCoast : "Aligned with attracting FTLE corridor"
+    PassiveCoast --> SaddlePulse : "Approaching hyperbolic saddle or fork"
+    SaddlePulse --> TargetBranch : "Correct separatrix breached"
+    SaddlePulse --> VortexEscape : "RBC kick pushes into elliptic trap"
+    VortexEscape --> PassiveCoast : "Short magnetic pulse breaches gamma(t)"
+    TargetBranch --> PassiveCoast : "Ride laminar daughter jet"
+    TargetBranch --> [*] : "Arrived at distal lesion target"
+```
+
+### 2.4 Closed-Loop Neural `cFTLE` & Phase-Space Barrier Workflow
+```mermaid
+flowchart LR
+    M["Trained SAC_NoiseCurr Actor"] --> CL["Closed-Loop Velocity: v_flow(x,t) + v_policy(x,t)"]
+    BG["Passive Flow: v_flow(x,t)"] --> RK4A["RK4 Flow-Map Integrator (Exit-Time Clamped)"]
+    CL --> RK4B["RK4 Flow-Map Integrator (Closed-Loop)"]
+    RK4A --> CG1["Cauchy-Green Tensor S -> Passive FTLE"]
+    RK4B --> CG2["Cauchy-Green Tensor S -> Active cFTLE"]
+    CG1 --> DIF["Separatrix Shift Map: cFTLE - Passive FTLE"]
+    CG2 --> DIF
+    DIF --> INS["Verify Ridge Straightening & Low-Thrust Corridors"]
+```
+
+### 2.5 Retinal Mask-to-Poiseuille Graph & Zero-Shot Transfer Pipeline
+```mermaid
+flowchart LR
+    RAW["Fundus Manual Binary Mask"] --> EDT["Euclidean Distance Transform (Radius Map)"]
+    RAW --> SKL["Morphological Skeletonization"]
+    EDT --> G["Directed Vascular Graph (r, L)"]
+    SKL --> G
+    G --> KIR["Kirchhoff Conductance Solve (R = 8*mu*L / pi*r^4)"]
+    KIR --> VEL["Continuous Velocity Field (Parabolic Depth Profile)"]
+    VEL --> ZS["Zero-Shot Eval: DRIVE, STARE, CHASE_DB1, HRF, FIVES"]
+```
+
+### 2.6 Blender-Free CAD-to-Electromagnetics-to-Safety Workflow
+```mermaid
+flowchart TD
+    YML["configs/cad_coil_safety.yaml (Parametric Dimensions)"] --> C1["CAD-01: Helical ABF Microrobot"]
+    YML --> C2["CAD-02: Murray Law Bifurcation Chip & Mold"]
+    YML --> C3["CAD-03: Extruded DRIVE Retinal Phantom"]
+    YML --> C4["CAD-04: 3-Axis Helmholtz / 8-Coil Rig"]
+    C1 --> STL["Watertight STL Exports (No Blender)"]
+    C2 --> STL
+    C2 --> MSH["OUT-49: Tetrahedral Mesh QA Report"]
+    C3 --> STL
+    C4 --> MAG["Magpylib v6.3 (SI m -> T -> mT, 100 mm ROI)"]
+    MAG --> FLD["OUT-50: |B|, |grad B|, Torque & Force Maps"]
+    MAG --> THM["OUT-51 & OUT-52: dB/dt & 41C Thermal Audit"]
+    STL --> APP["8-Tab Streamlit App (Interactive 3D Mesh3d Viewer)"]
+    C4 --> FEM["CAD-05: Optional FreeCAD FEM Macro"]
+```
+
+### 2.7 Multi-Compute Execution Sequence (Local ↔ Colab T4 ↔ Kaggle T4)
+```mermaid
+sequenceDiagram
+    participant L as Local Workspace (macOS)
+    participant C as Google Colab (Tesla T4)
+    participant K as Kaggle GPU (Tesla T4)
+    participant G as GitHub (Runtime-Slayers)
+    L->>L: Build src/, configs/, tests/ & --smoke (18/18 pytest)
+    L->>C: Push self-contained 5-seed notebook (colab-proxy-mcp)
+    C-->>L: surfblood_colab_results.zip (OUT-54, OUT-53, OUT-37, OUT-50)
+    L->>K: Push Stage 2-3 bundle (private GPU kernel)
+    K-->>L: surfblood_stage2_results.zip + surfblood_55_image_atlas.zip
+    L->>L: Rebuild 7 Study PDFs, 3D CAD renders & 8-tab app
+    L->>G: push_check.py PASSED -> Push clean main branch
+```
+
+### 2.8 Four-Paper PhD Dissertation Roadmap
+```mermaid
+flowchart LR
+    P1["Paper 1: Variable-Throttle Pulse-and-Coast RL vs V-RACER & MPC"] --> P2["Paper 2: Bio-Vascular Neural cFTLE & Phase-Space Barriers"]
+    P2 --> P3["Paper 3: Zero-Shot Cross-Cohort Retinal & Pathology Transfer"]
+    P3 --> P4["Paper 4: Blender-Free CAD, Magpylib Safety & Multi-ABF Swarm"]
+```
+
+---
+
+## 3. Blender-Free 3D CAD & Electromagnetic Simulations (`OUT-44`–`OUT-52`)
+
+> **Zero Blender dependency.** All assemblies are generated programmatically in pure Python (`src/microrl_lcs/cad/`) with parametric dimensions in `configs/cad_coil_safety.yaml`. Interactive rotatable 3D STL viewers (`Plotly Mesh3d`) live inside Tab 6 of `app/Home.py`, and exact OpenCASCADE `.step` export activates automatically when the optional `build123d` extra is installed.
+
+![4-Panel Blender-Free Parametric 3D CAD Showcase](results/figures/CAD_4panel_solid_showcase.png)
+
+| CAD ID | Assembly | File (`.stl` / `.msh`) | Triangles | Key Engineering Output |
+| --- | --- | --- | ---: | --- |
+| **CAD-01** | Helical ABF Microrobot (1000× demo scale) | [`cad_abf_microrobot_assembly.stl`](results/cad/cad_abf_microrobot_assembly.stl) | 1,792 | Spherical head + helical tail; pitch×drag trade-off (`OUT-45`) |
+| **CAD-02** | Murray's-Law Bifurcation Chip & PDMS Mold | [`cad_bifurcation_chip_and_mold.stl`](results/cad/cad_bifurcation_chip_and_mold.stl) | 892 | Internal fluid volume & mesh QA (`OUT-49`) |
+| **CAD-03** | Extruded DRIVE Retinal Capillary Phantom | [`cad_drive_retinal_phantom.stl`](results/cad/cad_drive_retinal_phantom.stl) | 1,452 | Priming volume (µL) & channel connectivity |
+| **CAD-04** | 3-Axis Helmholtz / 8-Coil Manipulation Rig | [`cad_coil_rig_assembly.stl`](results/cad/cad_coil_rig_assembly.stl) | 6,528 | 100 mm ROI field: **10.572 mT**, **93.36%** uniformity (`OUT-50`) |
+| **CAD-05** | Optional FreeCAD Structural & Thermal Macro | [`cad05_freecad_fem_macro.py`](results/cad/cad05_freecad_fem_macro.py) | — | Non-blocking FreeCAD 1.1 FEM hook |
+
+| Individual Solid CAD Renders | Electromagnetic & Safety Simulations |
+| :---: | :---: |
+| ![CAD-01 ABF](results/figures/OUT-44_cad_abf_microrobot_assembly.png) | ![OUT-45 Pitch Drag](results/figures/OUT-45_cad_abf_pitch_drag_tradeoff.png) |
+| ![CAD-02 Bifurcation Chip](results/figures/OUT-46_cad_bifurcation_chip_and_mold.png) | ![OUT-49 Mesh QA](results/figures/OUT-49_cad_gmsh_mesh_quality_report.png) |
+| ![CAD-03 DRIVE Phantom](results/figures/OUT-47_cad_drive_retinal_phantom.png) | ![OUT-50 Magpylib 3D Field](results/figures/OUT-50_emag_magpylib_bfield_3d_slices.png) |
+| ![CAD-04 Coil Rig](results/figures/OUT-48_cad_coil_rig_assembly.png) | ![OUT-51 dB/dt Audit](results/figures/OUT-51_safety_dbdt_fda_icnirp_audit.png) |
+
+![OUT-52 Coil Joule Thermal Margin](results/figures/OUT-52_safety_joule_heat_and_coil_fem.png)
+
+---
+
+## 4. Verified Tesla T4 GPU Benchmark Results (`COLAB_FULL_5SEED` + `KAGGLE STAGE-2`)
 
 ### A. Multi-Seed Head-to-Head (`OUT-54`, Tesla T4, 5 seeds × 50 eps = `250` rollouts/RL policy)
 | Policy | Episodes | Arrival % | Mean Reward | Median Time (s) | Joule Proxy (`∫B²dt`) | Duty Cycle % | Peak `dB/dt` (T/s) | Vec RMS `dB/dt` (T/s) |
@@ -28,11 +174,7 @@ Fighting pulsatile blood flow at full magnetic thrust wastes coil Joule power ($
 ### B. Non-Degenerate 150-Episode Random-Start Stats (`OUT-53`, `5×` RBC Noise, Wilcoxon Signed-Rank)
 - **`SAC_NoiseCurr` vs `Greedy`**: Arrival **`100.0%` vs `97.33%`** | Mean Joule **`33.775` vs `144.896`** (`Δ = -111.121`, **95% Bootstrap CI `[-122.172, -101.338]`**) | **Cliff's δ = `-0.9901`** | **`p = 2.49 × 10⁻²⁶`**.
 
-### C. Noise-Curriculum Recovery (`OUT-24` / `OUT-37`, `0× → 30×` RBC Noise)
-- At **`20×` RBC noise**: Zero-noise-trained `SAC` dropped to `65.0%`, while **`SAC_NoiseCurr` recovered to `90.0%` arrival** at **`51.74` J** (vs Greedy `129.12` J, **60% savings**) and **`10.01 T/s` RMS `dB/dt`**.
-- At **`30×` RBC noise**: **`SAC_NoiseCurr` = `85.0%` arrival** at **`47.91` J** (vs Greedy `131.36` J, **63.5% savings**) and **`10.48 T/s` RMS `dB/dt`**.
-
-### D. `λ_E` Pareto Phase Transition (`OUT-21`, Trained `SAC`)
+### C. Noise-Curriculum Recovery (`OUT-24` / `OUT-37`), `λ_E` Transition (`OUT-21`) & Neural `cFTLE` (`OUT-31`)
 | `λ_E` | Arrival % | Median Time (s) | Joule Proxy | Duty Cycle % | Peak `dB/dt` (T/s) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0.00 | 100.0 | 5.45 | 63.480 | 99.55 | 25.13 |
@@ -41,62 +183,133 @@ Fighting pulsatile blood flow at full magnetic thrust wastes coil Joule power ($
 | 1.00 | 100.0 | 11.05 | 7.547 | 22.59 | 20.46 |
 | **2.00** | **100.0** | **11.85** | **6.051** | **14.61** | **12.75** |
 
-### E. Pulsatile Bifurcation, Hardware Stress, Swarm & Real Retinal Masks
-- **Bifurcation zero-shot (`OUT-40`)**: `100.0%` arrival on Healthy (`8.02 J`), 40% Stenosis (`8.18 J`), 35% Aneurysm (`8.01 J`), and High HR Pulsatility `PI=1.4` (`8.58 J`).
-- **Actuator latency (`OUT-41`)**: `100.0%` arrival up to `240 ms` proxy lag. **Step-out clip (`OUT-42`)**: `86.7%` at `400 Hz`, `96.7%` at `600 Hz`, `100.0%` at `800–1200 Hz`.
-- **10-ABF cooperative swarm (`OUT-43`)**: `90%` delivery, final dispersion `0.073`.
-- **Real clinical retinal fetch (`OUT-08` / `OUT-03`)**: `DRIVE` (`80` files → real 24-node skeleton graph) and `CHASE_DB1` (`56` files) extracted directly on Kaggle GPU; `STARE` returned 0 image matches in that mirror (tracked honestly in `OUT-08_real_retinal_fetch_audit.csv`).
+| Exact Closed-Loop Neural `cFTLE` | Noise-Curriculum Recovery |
+| :---: | :---: |
+| ![OUT-31 Exact Neural cFTLE](results/gpu_stage2/figures/OUT-31_true_neural_sac_cftle.png) | ![OUT-24 Noise Curriculum](results/gpu_stage2/figures/OUT-24_noise_curriculum_recovery.png) |
+
+| Real Clinical Retinal Masks → Skeleton Graphs | 5-Axis Normalized Radar Dominance |
+| :---: | :---: |
+| ![OUT-03 Real Retinal Masks](results/gpu_stage2/figures/OUT-03_real_retinal_masks_to_graphs.png) | ![FIG-30 Radar](results/figures/atlas_55/FIG-30_radar_5axis.png) |
 
 ![Hero Animation: Greedy Fighter vs. SAC Highway Surfer](results/gpu_stage2/figures/OUT-26_hero_greedy_vs_sac_animation.gif)
 
-## 3. 5-Minute Quickstart
+---
+
+## 5. 55-Image Novel Scientific Atlas (`results/figures/atlas_55/`)
+![55-Image Atlas Highlights Contact Sheet](results/figures/atlas_55/FIG-55_atlas_contact_sheet.png)
+- **Series A (`FIG-01`–`FIG-10`)**: Okubo-Weiss `Q`, vorticity, Cauchy-Green eigenvectors, forward/backward FTLE, saddle ridge profile, multi-horizon sharpening, `LAVD`, `TRA`, `iLE` error, residence time.
+- **Series B (`FIG-11`–`FIG-18`)**: Exact neural `cFTLE`, 4-phase breathing, phase-space trap breach `γ(t)`, tailwind map, `hexbin` `u` vs FTLE, departure timing window, stochastic `cFTLE` std, energy potential landscape.
+- **Series C (`FIG-19`–`FIG-28`)**: Policy vector field, 4-phase breathing, policy divergence/curl, throttle KDE, control stiffness, alignment polar rose, 35-start funnel bundle, `12×2` autograd saliency, divergence timeline.
+- **Series D (`FIG-29`–`FIG-39`)**: Graphical abstract, 5-axis radar, telemetry ribbon, bars, `(B, f)` safe-zone plane, peak/vec-RMS/scalar-RMS bars, thermal margin, noise robustness, Pareto bubble, savings waterfall, `5×` noise violin.
+- **Series E (`FIG-40`–`FIG-48`)**: Bifurcation pathology maps, wall shear envelope, bifurcation FTLE, cardiac pulse rose *(schematic)*, cohort fingerprint, zero-shot bars, Poiseuille `r⁻⁴` surge, 10-ABF swarm trajectories & CDF.
+- **Series F (`FIG-49`–`FIG-55`)**: Magpylib 3-slice `|B|`, `|∇B|` force vectors, 3D coil geometry, ABF pitch×radius RFT map, Fåhræus–Lindqvist curve, lag×step-out operability *(analytical)*, contact sheet.
+
+---
+
+## 6. 5-Minute Quickstart
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e ".[dev,data]"
 .venv/bin/python scripts/fetch_data.py --synthetic-only
 .venv/bin/pytest tests/                     # 18/18 passing
 .venv/bin/python scripts/run_smoke.py       # offline smoke generator (OUT-01..OUT-60)
-.venv/bin/python study_pdfs/build_pdfs.py   # builds Vol 01..Vol 06 PDFs (OUT-57)
-.venv/bin/streamlit run app/Home.py         # launches 7-tab interactive lab
+.venv/bin/python study_pdfs/build_pdfs.py   # builds all 7 Study PDFs (Vol 01..Vol 07)
+.venv/bin/streamlit run app/Home.py         # launches 8-tab interactive lab + 3D CAD viewer
 ```
 
-## 4. Blender-Free CAD & Electromagnetic Setup
-- **Zero Blender dependency.** Parametric solids (`CAD-01` helical ABF, `CAD-02` Murray's-law bifurcation chip + PDMS mold, `CAD-03` DRIVE retinal phantom, `CAD-04` 3-axis Helmholtz / 8-coil rig) export validated STLs (`results/cad/`; exact OpenCASCADE `.step` available with optional `build123d` extra).
-- **`magpylib` v6.3.0** (SI meters → Tesla converted cleanly to mT) yields **10.572 mT** center field, **93.36%** uniformity, and **0.0564 T/m** mean gradient across the 100 mm ROI.
-- Optional `CAD-05` FreeCAD FEM macro: `results/cad/cad05_freecad_fem_macro.py`.
+---
 
-## 5. Dataset Provenance & Non-Redistribution Table
+## 7. Team Study PDF Library (`results/study_pdfs/`, 7 Volumes)
+| Volume | PDF File | Contents |
+| --- | --- | --- |
+| **Vol 01** | [`Vol_01_Kayaking_Through_Rapids_Intuition_Glossary.pdf`](results/study_pdfs/Vol_01_Kayaking_Through_Rapids_Intuition_Glossary.pdf) | Plain-language analogies, glossary, `FIG-29` graphical abstract |
+| **Vol 02** | [`Vol_02_Deep_Dive_Amoudruz_2025_ABF_DPD.pdf`](results/study_pdfs/Vol_02_Deep_Dive_Amoudruz_2025_ABF_DPD.pdf) | ABF physics, Mirheo DPD, V-RACER, real `DRIVE`/`CHASE_DB1` masks |
+| **Vol 03** | [`Vol_03_Shadden_Taylor_2008_LCS_Math.pdf`](results/study_pdfs/Vol_03_Shadden_Taylor_2008_LCS_Math.pdf) | Cauchy-Green tensor, FTLE exit-time math, LAVD/TRA |
+| **Vol 04** | [`Vol_04_2024_2026_Frontier_Novelty_Blueprint.pdf`](results/study_pdfs/Vol_04_2024_2026_Frontier_Novelty_Blueprint.pdf) | Exact neural `cFTLE`, MPC `2506.15902`, 4-paper PhD arc |
+| **Vol 05** | [`Vol_05_Hands_On_Code_CAD_Colab_Playbook.pdf`](results/study_pdfs/Vol_05_Hands_On_Code_CAD_Colab_Playbook.pdf) | Gymnasium MDP, SB3 tuning, CAD/Magpylib & 5-axis radar |
+| **Vol 06** | [`Vol_06_Safety_Translation_40Q_Viva_Bank.pdf`](results/study_pdfs/Vol_06_Safety_Translation_40Q_Viva_Bank.pdf) | FDA/ICNIRP safety math + **40-Question Viva Bank** |
+| **Vol 07** | [`Vol_07_Complete_Output_Atlas_CAD_and_GPU_Results_Guide.pdf`](results/study_pdfs/Vol_07_Complete_Output_Atlas_CAD_and_GPU_Results_Guide.pdf) | **Complete visual guide** to Series A–F, GPU tables & 3D CAD renders |
+
+---
+
+## 8. Biomedical Safety Disclaimer & Dataset Provenance
+All magnetic safety figures reference **device-level analogies only** (FDA June 2014 Docket `FDA-2020-D-0957`, AAPM 2002 legacy MRI `dB/dt` slides, ICNIRP 2009 static & 2020 RF guidelines)—**NOT clinical clearance**. At `1 kHz`, PNS (`dB/dt`) dominates over GHz RF SAR. ICNIRP `1 Hz–100 kHz` and unextracted constants from `arXiv:2404.02171v2` remain marked `TODO_VERIFY_FROM_PDF`.
+
 | Dataset | Source / Citation | License | Tracked in Git? |
 | --- | --- | --- | --- |
-| DRIVE | Staal et al. (2004), HF `Zomba/DRIVE-...` | Custom academic | NO (gitignored; offline fallback + Kaggle fetch verified) |
+| DRIVE | Staal et al. (2004), HF `Zomba/DRIVE-...` | Custom academic | NO (gitignored; Kaggle verified: 80 files) |
 | STARE | Hoover et al. (2000), HF `Zomba/STARE-...` | Custom academic | NO |
-| CHASE_DB1 | Fraz et al. (2012), HF `Zomba/CHASE_DB1-...` | Custom academic | NO (Kaggle fetch verified: 56 files) |
+| CHASE_DB1 | Fraz et al. (2012), HF `Zomba/CHASE_DB1-...` | Custom academic | NO (Kaggle verified: 56 files) |
 | HRF | Budai et al. (2013), FAU Erlangen | Custom academic | NO |
 | FIVES | Jin et al. (2022), 800 images (4 conditions) | **CC-BY-4.0** | NO (URL adapter wired) |
 | RAVIR | Hatamizadeh et al. (2022) artery/vein | Verify upstream | NO |
 
-## 6. Visual Atlas, Study PDFs, App & Cloud Pipelines
-- **55-Image Novel Scientific Atlas**: `results/figures/atlas_55/FIG-01_*.png` through `FIG-55_atlas_contact_sheet.png` (Okubo-Weiss, Cauchy-Green eigenvectors, neural `cFTLE` breathing, policy divergence/curl/stiffness, `12×2` autograd saliency, `dB/dt` operating plane, 5-axis radar, Fåhræus–Lindqvist curve, 3-slice Magpylib).
-- **Stage-2 Real GPU Visuals & Animated GIF**: `results/gpu_stage2/figures/` (`OUT-03` real masks, `OUT-24` noise curriculum, `OUT-26` GIF, `OUT-31` exact neural `cFTLE`, `OUT-34` autograd saliency, `OUT-35` trained Pareto frontier).
-- **6-Volume Team Study PDFs (`results/study_pdfs/`, `OUT-57`)**: Vol 01 (Intuition & Glossary) through Vol 06 (FDA/ICNIRP Safety + **40-Question Viva Bank**).
-- **7-Tab Interactive Streamlit App (`app/Home.py`)** + **6 Colab Notebooks (`notebooks/00_`–`05_`)**.
+---
 
-## 7. Biomedical Safety Disclaimer & Translational Scope
-All magnetic safety figures reference **device-level analogies only** (FDA June 2014 Docket `FDA-2020-D-0957`, AAPM 2002 legacy MRI `dB/dt` slides, ICNIRP 2009 static & 2020 RF guidelines)—**NOT clinical clearance**. At `1 kHz`, PNS (`dB/dt`) dominates over GHz RF SAR. ICNIRP `1 Hz–100 kHz` and unextracted constants from `arXiv:2404.02171v2` remain marked `TODO_VERIFY_FROM_PDF`. Unmodeled constraints: immune clearance, biodegradability, hemolysis shear limits, compliant FSI walls, and non-Newtonian capillary hematocrit effects.
+## 9. Repository Tree & File Organization
+```text
+SurfBlood-LCS/
+├── AGENTS.md                         # Lean always-on workspace rules (<= 10 KB)
+├── CITATION.cff                      # Citation metadata matching BibTeX
+├── LICENSE                           # MIT License (original code)
+├── README.md                         # This documentation with Mermaid diagrams & CAD gallery
+├── pyproject.toml                    # Pinned Python >=3.11 dependencies & ruff/pytest config
+├── .github/workflows/ci.yml          # CI: ruff check + pytest + offline --smoke
+├── .agents/
+│   ├── rules/                        # rl_physics.md, cad_emag.md, outputs_stats.md, git_readme.md
+│   └── skills/                       # fetch-datasets, cad-validate, build-study-pdfs, release-audit
+├── configs/
+│   ├── abf_base.yaml                 # ABF & Shadden-Taylor SI constants (TODO_VERIFY flags)
+│   ├── cad_coil_safety.yaml          # Parametric CAD, coil rig & FDA/ICNIRP thresholds
+│   ├── envs.yaml                     # Double-gyre, bifurcation & retinal env configs
+│   └── rl_experiments.yaml           # PPO/SAC/TD3/V-RACER/MPC & obs-mode ablations
+├── src/microrl_lcs/
+│   ├── envs/                         # physics, rbc_noise, abf_dynamics, double_gyre, bifurcation, retinal_graph
+│   ├── lcs/                          # ftle (RK4 exit-time, iLE, LAVD, TRA, ridges), cftle
+│   ├── agents/                       # Passive, Greedy, MPC, HighwaySurfer, SB3 wrappers, swarm_hook
+│   ├── cad/                          # Blender-free STL/STEP assemblies (CAD-01..04) & CAD-05 macro
+│   ├── emag_safety/                  # Magpylib v6.3 (SI m->T->mT) & FDA/ICNIRP dB/dt auditor
+│   ├── eval/                         # rollout runner, Pareto front, bootstrap CI, Wilcoxon, Cliff's delta
+│   └── viz/                          # Deterministic OUT-01..OUT-60 figure & data generators
+├── app/
+│   └── Home.py                       # 8-tab interactive Streamlit lab + Plotly 3D CAD STL viewer
+├── notebooks/                        # 00_ through 05_ Google Colab GPU notebooks
+├── scripts/
+│   ├── fetch_data.py                 # HF dataset downloader + splits.json contract + offline fallback
+│   ├── run_smoke.py                  # Complete offline smoke pipeline
+│   ├── build_notebooks.py            # Generates & validates notebooks 00_-05_
+│   ├── build_kaggle_bundle.py        # Builds unattended Kaggle GPU Stage 2-3 bundle
+│   ├── push_check.py                 # Secret scan, size check, notebook JSON & PDF audit
+│   ├── colab_stage2/                 # Real masks, noise curriculum, neural cFTLE, pathology, GIF
+│   └── colab_stage3/                 # 55-image novel scientific atlas (FIG-01..FIG-55)
+├── study_pdfs/
+│   └── build_pdfs.py                 # Compiles Vol 01 through Vol 07 PDFs with live figures
+├── tests/                            # 18 pytest checks (flow invariants, Gym API, FTLE, CAD, dB/dt)
+├── docs/                             # PROJECT_STATE, DECISIONS, LITERATURE_MATRIX, SAFETY_NOTES, MANIFEST
+├── data/processed/splits.json        # Dataset provenance & checksum metadata (raw data gitignored)
+└── results/
+    ├── cad/                          # Validated binary STLs (CAD-01..04), .msh QA & CAD-05 macro
+    ├── emag/                         # Magpylib v6.3 summary JSON
+    ├── figures/                      # Base OUT-01..52 PNGs + CAD_4panel_solid_showcase.png
+    │   └── atlas_55/                 # 55 distinct novel scientific PNGs (FIG-01..FIG-55)
+    ├── gpu_stage2/                   # Real retinal masks, neural cFTLE, noise recovery & OUT-26 GIF
+    ├── study_pdfs/                   # 7 illustrated Study PDFs (Vol 01..Vol 07)
+    ├── tables/gpu_full/              # 16 verified Tesla T4 GPU CSV/JSON result tables
+    ├── data/OUT-55_replay_bundle.npz # Precomputed zero-compute Streamlit replay cache
+    └── poster/                       # OUT-60 single-page HTML executive poster
+```
 
-## 8. Repository Map & Contributing
-- `src/microrl_lcs/` (`envs`, `lcs`, `agents`, `cad`, `emag_safety`, `eval`, `viz`), `configs/`, `.agents/` (rules + skills, no deprecated workflows), `docs/`, `notebooks/` (`00_`–`05_`), `scripts/` (`colab_stage2/`, `colab_stage3/`, `build_kaggle_bundle.py`), `study_pdfs/`, `app/`, `tests/`, `results/`.
-- Commits follow Conventional Commits (`feat:`, `fix:`, `exp:`, `cad:`, `docs:`). Run `scripts/push_check.py` before pushing.
+---
 
-## 9. Dual License Matrix
+## 10. Dual License Matrix & Citation (BibTeX)
 - **Original source code**: MIT (`LICENSE`). **Original docs & study PDFs**: CC-BY-4.0. **External retinal datasets**: Upstream academic terms (raw non-CC-BY images excluded).
 
-## 10. Citation (BibTeX)
 ```bibtex
 @software{surfblood_lcs_2026,
   title={SurfBlood-LCS: Variable-Throttle RL, Controlled FTLE, and Safe Magnetic Actuation for Microrobot Bloodstream Navigation},
   author={SurfBlood-LCS Research Team},
   year={2026},
+  url={https://github.com/Runtime-Slayers/SurfBlood-LCS},
   license={MIT}
 }
 @article{amoudruz2025optimal,
