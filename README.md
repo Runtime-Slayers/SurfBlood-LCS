@@ -1,5 +1,25 @@
 # SurfBlood-LCS: Surfing Bloodstream "Space Highways" for Low-Energy Microrobot Drug Delivery
 
+<!-- STANDARDS_BADGES_START -->
+[![CI](https://github.com/Runtime-Slayers/SurfBlood-LCS/actions/workflows/ci.yml/badge.svg)](https://github.com/Runtime-Slayers/SurfBlood-LCS/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Runtime-Slayers/SurfBlood-LCS/actions/workflows/codeql.yml/badge.svg)](https://github.com/Runtime-Slayers/SurfBlood-LCS/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Runtime-Slayers/SurfBlood-LCS/badge)](https://scorecard.dev/viewer/?uri=github.com/Runtime-Slayers/SurfBlood-LCS)
+[![fair-software.eu (3/5)](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B%20%20%E2%97%8F%20%20%E2%97%8B-yellow)](https://fair-software.eu)
+[![REUSE status](https://api.reuse.software/badge/github.com/Runtime-Slayers/SurfBlood-LCS)](https://api.reuse.software/info/github.com/Runtime-Slayers/SurfBlood-LCS)
+[![codecov](https://codecov.io/gh/Runtime-Slayers/SurfBlood-LCS/graph/badge.svg)](https://codecov.io/gh/Runtime-Slayers/SurfBlood-LCS)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Runtime-Slayers/SurfBlood-LCS/blob/main/notebooks/00_setup_and_fetch_data.ipynb)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/Runtime-Slayers/SurfBlood-LCS/HEAD)
+<!-- ZENODO_DOI_BADGE -->
+<!-- SWHID_BADGE -->
+<!-- RRID_BADGE -->
+<!-- BIOTOOLS_BADGE -->
+<!-- OSF_BADGE -->
+<!-- OPENSSF_BEST_PRACTICES_BADGE -->
+<!-- READTHEDOCS_BADGE -->
+<!-- PREPRINT_OR_JOSS_BADGE -->
+<!-- STANDARDS_BADGES_END -->
+
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Compute: Tesla T4 Verified](https://img.shields.io/badge/GPU%20Runs-Tesla%20T4%20(Colab%20%2B%20Kaggle)-F9AB00?logo=googlecolab&logoColor=white)
