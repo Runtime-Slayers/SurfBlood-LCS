@@ -1,0 +1,6 @@
+policy_a,policy_b,metric,mean_a,mean_b,mean_diff,ci95_low,ci95_high,cliffs_delta,p_value,test
+SAC,Greedy,joule_proxy,8.96,107.2,-98.24,-98.24,-98.24,-1.0,0.0,wilcoxon_signed_rank
+SAC,VRACER_PROXY,joule_proxy,9.323,90.88,-81.557,-81.665,-81.45,-1.0,0.0,wilcoxon_signed_rank
+PPO,VRACER_PROXY,joule_proxy,9.198,90.88,-81.682,-81.939,-81.442,-1.0,0.0,wilcoxon_signed_rank
+SAC,DiscreteLoss_MPC,joule_proxy,8.96,123.587,-114.626,-114.626,-114.626,-1.0,1e-06,wilcoxon_signed_rank
+SAC,Passive,reward,26.768,0.043,26.725,26.725,26.725,1.0,0.0,wilcoxon_signed_rank

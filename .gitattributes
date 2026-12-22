@@ -1,0 +1,11 @@
+# Keep CAD STLs, PDFs, and figures as standard binary blobs (< 5 MB each; renders directly on GitHub)
+*.step binary
+*.stp binary
+*.stl binary
+*.msh binary
+*.pdf binary
+*.mp4 binary
+*.png binary
+*.gif binary
+*.npz binary
+*.parquet binary

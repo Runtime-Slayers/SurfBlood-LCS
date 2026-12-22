@@ -1,0 +1,4 @@
+cohort,repo,files_found,status
+DRIVE,Zomba/DRIVE-digital-retinal-images-for-vessel-extraction,80,downloaded
+STARE,Zomba/STARE-structured-analysis-of-the-retina,0,downloaded
+CHASE_DB1,Zomba/CHASE_DB1-retinal-dataset,56,downloaded

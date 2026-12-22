@@ -1,0 +1,4 @@
+policy_a,policy_b,metric,mean_a,median_a,mean_b,median_b,mean_diff,ci95_low,ci95_high,cliffs_delta,p_value,test
+SurfHeuristic_Ref,Greedy,joule_proxy,80.4336,80.4336,107.2,107.2,-26.7664,-26.7664,-26.7664,-1.0,0.0625,wilcoxon_signed_rank
+PPO_VarThrottle,V-RACER_Proxy,joule_proxy,26.9384,26.9384,320.0,320.0,-293.0616,-293.0616,-293.0616,-1.0,0.0625,wilcoxon_signed_rank
+SurfHeuristic_Ref,Passive,reward,-30.1967,-30.1967,0.0431,0.0431,-30.2398,-30.2398,-30.2398,-1.0,0.0625,wilcoxon_signed_rank

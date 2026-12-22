@@ -1,0 +1,8 @@
+policy,mode_tag,n_episodes_total,arrival_pct,mean_reward,median_time_s,mean_joule_proxy,mean_throttle,duty_cycle_pct,peak_dbdt_T_s,vec_rms_dbdt_T_s,scalar_rms_dbdt_T_s
+Passive,KAGGLE_GPU_STAGE2_3,30,0.0,0.04,20.0,0.0,0.0,0.0,0.0,0.0,0.0
+Greedy,KAGGLE_GPU_STAGE2_3,30,100.0,-14.82,6.7,107.2,1.0,100.0,25.13,25.13,17.77
+DiscreteLoss_MPC,KAGGLE_GPU_STAGE2_3,20,100.0,-15.25,14.9,123.587,0.72,100.0,13.03,13.03,9.21
+PPO,KAGGLE_GPU_STAGE2_3,90,100.0,18.04,7.8,35.74,0.511,100.0,25.13,8.3,5.87
+SAC,KAGGLE_GPU_STAGE2_3,90,100.0,26.73,10.3,9.179,0.215,33.4,8.9,1.89,1.33
+TD3,KAGGLE_GPU_STAGE2_3,90,100.0,21.85,10.2,23.149,0.328,57.22,21.97,5.15,3.64
+VRACER_PROXY,KAGGLE_GPU_STAGE2_3,90,100.0,-7.44,5.7,91.2,1.0,100.0,25.13,25.13,17.77

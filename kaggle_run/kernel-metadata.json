@@ -1,0 +1,14 @@
+{
+  "id": "saranboddu/surfblood-lcs-stage2-3-gpu",
+  "title": "SurfBlood-LCS Stage 2-3 Full GPU & 55-Image Atlas",
+  "code_file": "surfblood_stage2_3.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

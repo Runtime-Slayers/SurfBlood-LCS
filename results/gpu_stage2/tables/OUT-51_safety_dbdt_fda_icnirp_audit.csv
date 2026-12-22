@@ -1,0 +1,5 @@
+mode,B_eff_mT,freq_eff_hz,duty_cycle,peak_dbdt_T_s,vec_rms_dbdt_T_s,scalar_rms_dbdt_T_s,hyperbolic_limit_T_s,util_hyperbolic_pct,relative_joule_power
+Continuous 4mT/1kHz,4.0,1000.0,1.0,25.133,25.133,17.772,27.52,91.33,1.0
+Bang-Bang 30% Duty,4.0,1000.0,0.3,25.133,13.766,9.734,27.52,91.33,0.3
+Var-Throttle u=0.65,2.6,650.0,1.0,10.619,10.619,7.508,23.488,45.21,0.4225
+Var-Throttle u=0.55 @50%,2.2,550.0,0.5,7.603,5.376,3.801,22.336,34.04,0.1513

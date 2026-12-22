@@ -1,0 +1,71 @@
+# Parametric CAD-as-code (NO Blender) & Biomedical Electromagnetic Safety Specs
+
+abf_cad:
+  head_radius_mm: 0.0015        # Physical scale 1.5 um (scaled 1000x for macro SLA print demo)
+  display_scale_factor: 1000.0  # 1 um -> 1 mm for inspectable STEP/STL display
+  tail_length_mm: 9.0           # Scaled (9 um physical)
+  helix_radius_mm: 1.2          # Scaled
+  filament_radius_mm: 0.25      # Scaled
+  pitch_mm: 3.0                 # Scaled
+  turns: 3.0
+  pitch_sweep_mm: [1.5, 2.0, 2.5, 3.0, 4.0, 5.0]
+  vessel_diameter_um: 10.0      # Reference capillary for clearance ratio D_ABF / D_vessel
+
+bifurcation_chip:
+  chip_length_mm: 40.0
+  chip_width_mm: 28.0
+  chip_height_mm: 6.0
+  parent_channel_width_mm: 2.4
+  daughter_channel_width_mm: 1.905  # Murray's law 2.4 / 2^(1/3)
+  channel_depth_mm: 1.2
+  branch_angle_deg: 32.0
+  port_diameter_mm: 2.0
+  cover_glass_recess_mm: 0.2
+  wall_margin_mm: 4.0
+  mold_wall_mm: 3.0
+
+retinal_phantom:
+  block_length_mm: 36.0
+  block_width_mm: 36.0
+  block_height_mm: 5.0
+  channel_depth_mm: 0.8
+  min_channel_width_mm: 0.45
+  max_channel_width_mm: 1.4
+
+coil_rig:
+  # Representative 8-coil OctoMag-style + 3-axis Helmholtz envelope (Micromachines 16(5):561)
+  workspace_roi_diameter_mm: 100.0
+  helmholtz_radius_mm: 75.0
+  bobbin_width_mm: 22.0
+  bobbin_thickness_mm: 14.0
+  objective_bore_mm: 32.0
+  cooling_slot_count: 8
+  cooling_slot_width_mm: 4.0
+  copper_turns_per_coil: 180
+  wire_diameter_mm: 1.2
+  copper_resistivity_ohm_m: 1.72e-8
+  coil_current_nominal_A: 4.0
+  frame_wall_mm: 6.0
+  frame_material: "PEEK / Anodized Aluminum"
+
+em_safety:
+  # FDA Final Guidance (June 2014, Docket FDA-2020-D-0957, 21 CFR 892.1000)
+  fda_static_adult_T: 8.0
+  fda_static_neonate_T: 4.0
+  fda_wb_sar_W_kg: 4.0
+  fda_head_sar_W_kg: 3.2
+  fda_acoustic_peak_dB: 140.0
+  fda_acoustic_rms_dBA: 99.0
+  # Legacy IEC/FDA MRI slides (AAPM 2002)
+  legacy_normal_dbdt_T_s: 20.0
+  hyperbolic_rb_T_s: 20.0
+  hyperbolic_factor: 0.8
+  hyperbolic_c_ms: 0.36
+  # ICNIRP 2009 static & 2020 RF (100 kHz - 300 GHz; 1 kHz is BELOW RF regime!)
+  icnirp_rf_min_hz: 100000.0
+  icnirp_local_temp_limit_C: 41.0
+  ambient_temp_C: 25.0
+  nominal_B_mT: 4.0
+  nominal_freq_hz: 1000.0
+  duty_cycle_bangbang: 0.30
+  coil_thermal_resistance_C_per_W: 0.45

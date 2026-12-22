@@ -1,0 +1,9 @@
+# Architecture Decisions Log (`DECISIONS.md`)
+
+1. **No Blender anywhere**: Use `build123d` (OpenCASCADE exact BREP solids) for CAD-01–CAD-04, `gmsh`/`cadgmsh` (with graceful tetrahedral fallback report when optional C++ deps aren't installed), and `magpylib` for electromagnetic simulation. Optional CAD-05 FreeCAD FEM macro is generated as a non-blocking script.
+2. **Legacy workflows avoided**: Per Antigravity documentation, `.agents/workflows/` is deprecated. All SOPs live under `.agents/skills/<name>/SKILL.md`, and rules use trigger-scoped YAML frontmatter (`glob` or `model_decision`).
+3. **Offline-first smoke runs + Colab GPU offload**: Local verification uses `--smoke` (small grids, 2k–5k RL timesteps, 1 seed, 5 eval rollouts) with synthetic procedural retinal graphs when raw images are absent. Multi-seed PhD sweeps (5–10 seeds, 200 rollouts) run via `notebooks/00_`–`05_` on Google Colab.
+4. **Honesty policy for base papers**: Primary PDF body text for `arXiv:2404.02171v2` and `arXiv:2506.15902` is not assumed cached; missing constants (ABF head/tail dimensions, magnetic moment exponent, RBC diffusion calibration, exact noise-sweep arrival percentages) are marked `TODO_VERIFY_FROM_PDF` in `configs/abf_base.yaml` and docs.
+5. **Non-redistribution of retinal datasets**: Raw images from DRIVE/STARE/CHASE_DB1/HRF/RAVIR are gitignored. Only FIVES is confirmed CC-BY-4.0. `scripts/fetch_data.py` tracks split metadata, licenses, and checksums in `data/processed/splits.json`.
+6. **PDF generation engine**: `study_pdfs/build_pdfs.py` supports WeasyPrint when system Pango/Cairo libs are available, falling back cleanly to ReportLab so all 6 PDFs build deterministically on macOS, Linux, and Colab.
+7. **Token & credential security**: Personal access tokens (`github_pat_*`, `HF_TOKEN`) are never written to disk, git config, logs, or chat output.

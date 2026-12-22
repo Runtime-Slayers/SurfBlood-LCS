@@ -1,0 +1,7 @@
+obs_mode,arrival_pct,mean_reward,mean_joule_proxy,duty_cycle_pct,vec_rms_dbdt
+blind_local,100.0,17.38,31.955,79.86,5.92
+eulerian_v,100.0,12.89,42.784,80.08,8.62
+local_ile,97.5,13.8,39.973,80.55,8.41
+ftle_prescan,100.0,17.82,30.789,71.95,6.51
+ftle_oracle,100.0,15.77,36.336,76.33,7.77
+phase_space,100.0,15.77,36.336,76.33,7.77

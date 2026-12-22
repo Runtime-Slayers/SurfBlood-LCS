@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-21T14:51:16.749212+00:00",
+  "redistribution_policy": "Raw academic images are gitignored; only FIVES is confirmed CC-BY-4.0.",
+  "hf_hub_disable_xet": "1",
+  "datasets": {
+    "drive": {
+      "hf_repo": "Zomba/DRIVE-digital-retinal-images-for-vessel-extraction",
+      "official_url": "https://drive.grand-challenge.org/DRIVE/",
+      "kaggle_fallback": "andrewmvd/drive-digital-retinal-images-for-vessel-extraction",
+      "license": "Custom-academic (do NOT commit raw images)",
+      "citation": "Staal et al., IEEE TMI 23(4):501-509, 2004",
+      "expected_official": "40 images (20 train w/ manual masks, 20 test; 768x584; 33 healthy / 7 mild DR)",
+      "note": "Verify how HF 80-row packaging maps to official 20 train / 20 test split on fetch.",
+      "status": "synthetic_fallback",
+      "local_files": 0
+    },
+    "stare": {
+      "hf_repo": "Zomba/STARE-structured-analysis-of-the-retina",
+      "official_url": "https://cecas.clemson.edu/~ahoover/stare/",
+      "license": "Custom-academic (do NOT commit raw images)",
+      "citation": "Hoover et al., IEEE TMI 19(3):203-210, 2000",
+      "expected_official": "20 images, 2 expert annotations",
+      "status": "synthetic_fallback",
+      "local_files": 0
+    },
+    "chase_db1": {
+      "hf_repo": "Zomba/CHASE_DB1-retinal-dataset",
+      "official_url": "https://blogs.kingston.ac.uk/retinal/chasedb1/",
+      "license": "Custom-academic (do NOT commit raw images)",
+      "citation": "Fraz et al., IEEE TBME 59(9):2538-2548, 2012",
+      "expected_official": "28 images",
+      "status": "synthetic_fallback",
+      "local_files": 0
+    },
+    "hrf": {
+      "hf_repo": null,
+      "official_url": "https://www5.cs.fau.de/research/data/fundus-images/",
+      "license": "Custom-academic (do NOT commit raw images)",
+      "citation": "Budai et al., Int J Biomed Imaging 2013:154860",
+      "expected_official": "45 high-res images (15 healthy, 15 glaucoma, 15 DR)",
+      "status": "synthetic_fallback",
+      "local_files": 0
+    },
+    "fives": {
+      "hf_repo": null,
+      "official_url": "https://figshare.com/articles/figure/FIVES_A_Fundus_Image_Dataset_for_AI-based_Vessel_Segmentation/19688169/1",
+      "license": "CC-BY-4.0",
+      "citation": "Jin et al., Scientific Data 9:475, 2022",
+      "expected_official": "800 images across Normal, AMD, DR, Glaucoma (200 each)",
+      "status": "synthetic_fallback",
+      "local_files": 0
+    },
+    "ravir": {
+      "hf_repo": null,
+      "official_url": "https://ravirdataset.github.io/data/",
+      "license": "Verify upstream license on official page (do NOT commit raw images)",
+      "citation": "Hatamizadeh et al., 2022 (RAVIR artery/vein)",
+      "expected_official": "Artery/vein annotated retinal images",
+      "status": "synthetic_fallback",
+      "local_files": 0
+    }
+  }
+}

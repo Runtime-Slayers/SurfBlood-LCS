@@ -1,0 +1,5 @@
+mode,B_eff_mT,freq_eff_hz,duty_cycle,tau_proxy_ms,peak_dbdt_T_s,vec_rms_dbdt_T_s,scalar_rms_dbdt_T_s,legacy_20_limit_T_s,hyperbolic_normal_limit_T_s,util_legacy_pct,util_hyperbolic_pct,below_rf_sar_regime,relative_joule_power,static_ok_adult,static_ok_neonate
+Continuous 4mT/1kHz,4.0,1000.0,1.0,0.5,25.133,25.133,17.772,20.0,27.52,125.66,91.33,True,1.0,True,True
+Bang-Bang 30% Duty,4.0,1000.0,0.3,0.5,25.133,13.766,9.734,20.0,27.52,125.66,91.33,True,0.3,True,True
+Var-Throttle u=0.65,2.6,650.0,1.0,0.7692,10.619,10.619,7.508,20.0,23.488,53.09,45.21,True,0.4225,True,True
+Var-Throttle u=0.55 @50%,2.2,550.0,0.5,0.9091,7.603,5.376,3.801,20.0,22.336,38.01,34.04,True,0.1513,True,True

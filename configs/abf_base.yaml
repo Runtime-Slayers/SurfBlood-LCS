@@ -1,0 +1,27 @@
+# Base parameters for helical Artificial Bacterial Flagellum (ABF)
+# Grounded in Amoudruz, Litvinov & Koumoutsakos (2025), arXiv:2404.02171v2
+# Any value not verified from primary PDF body is explicitly marked TODO_VERIFY_FROM_PDF.
+
+abf:
+  head_radius_um: 1.5                # TODO_VERIFY_FROM_PDF (placeholder geometric ratio)
+  tail_length_um: 9.0                # TODO_VERIFY_FROM_PDF
+  tail_helix_radius_um: 1.2          # TODO_VERIFY_FROM_PDF
+  tail_filament_radius_um: 0.25      # TODO_VERIFY_FROM_PDF
+  tail_pitch_um: 3.0                 # TODO_VERIFY_FROM_PDF
+  tail_turns: 3.0                    # TODO_VERIFY_FROM_PDF
+  magnetic_moment_Nm_per_T: 1.0e-14  # TODO_VERIFY_FROM_PDF (excerpt dropped exponent: 1e[?] N*m/T)
+  rotation_freq_hz: 1000.0           # Verified from arXiv:2404.02171 excerpt: f = 1 kHz
+  stepout_freq_hz: 900.0             # Parameterized viscous step-out limit for stress tests
+  actuator_lag_steps: 0              # Delay steps (sweep 10-250 ms in OUT-41)
+  max_swim_speed_ratio: 1.0          # Relative to flow scale in dimensionless envs
+  magnetic_regime: "saturated_ferromagnetic"  # vs "paramagnetic_unsaturated" (B.gradB)
+
+fluid:
+  # Verified SI properties from Shadden & Taylor (2008), PMC3886852
+  density_kg_m3: 1060.0              # rho = 1.06 g/cm^3
+  dynamic_viscosity_Pa_s: 0.004      # mu = 0.04 g/(cm*s) = 0.004 Pa*s
+  kinematic_viscosity_m2_s: 3.7735849e-6  # nu = mu / rho
+  wall_model: "rigid"                # Simplification documented explicitly (no FSI)
+  rheology_model: "newtonian"        # Note: add shear-thinning sensitivity for microvessels
+  hematocrit: 0.45                   # Nominal physiological value for sensitivity reporting
+  rbc_diffusion_coeff_m2_s: 1.0e-11  # TODO_VERIFY_FROM_PDF (calibration constant from 2404.02171v2)

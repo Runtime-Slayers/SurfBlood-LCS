@@ -1,0 +1,17 @@
+{
+  "mode": "COLAB_FULL_5SEED",
+  "gpu": "Tesla T4",
+  "python": "3.13.18",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "steps_ppo": 80000,
+  "steps_offpol": 40000,
+  "eval_eps_per_seed": 50,
+  "magpylib_version": "6.3.0",
+  "B_center_mT": 10.57211082323836
+}

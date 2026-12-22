@@ -1,0 +1,74 @@
+cff-version: 1.2.0
+message: "If you use SurfBlood-LCS in your research, please cite this repository and the foundational base papers listed below."
+title: "SurfBlood-LCS: Variable-Throttle RL, Controlled FTLE, and Safe Magnetic Actuation for Microrobot Bloodstream Navigation"
+type: software
+version: 0.1.0
+date-released: 2026-12-21
+license: MIT
+authors:
+  - name: "SurfBlood-LCS Research Team"
+keywords:
+  - microrobotics
+  - reinforcement-learning
+  - FTLE
+  - lagrangian-coherent-structures
+  - cFTLE
+  - cardiovascular-flow
+  - electromagnetics
+  - build123d
+references:
+  - type: article
+    title: "Optimal navigation of magnetic artificial microswimmers in blood capillaries with deep reinforcement learning"
+    authors:
+      - family-names: Amoudruz
+        given-names: Lucas
+      - family-names: Litvinov
+        given-names: Sergey
+      - family-names: Koumoutsakos
+        given-names: Petros
+    year: 2025
+    notes: "arXiv:2404.02171 (v1 Mar 29, 2024; v2 May 13, 2025); journal DOI TODO_VERIFY_FROM_PDF"
+  - type: article
+    title: "Characterization of Coherent Structures in the Cardiovascular System"
+    authors:
+      - family-names: Shadden
+        given-names: Shawn C.
+      - family-names: Taylor
+        given-names: Charles A.
+    journal: "Annals of Biomedical Engineering"
+    year: 2008
+    notes: "PMC3886852, PMID: 18437573"
+  - type: article
+    title: "Optimal Navigation in Microfluidics via the Optimization of a Discrete Loss"
+    authors:
+      - family-names: Karnakov
+        given-names: Petr
+      - family-names: Amoudruz
+        given-names: Lucas
+      - family-names: Koumoutsakos
+        given-names: Petros
+    year: 2025
+    notes: "arXiv:2506.15902"
+  - type: article
+    title: "NumbaCS: A fast Python package for coherent structure analysis"
+    authors:
+      - family-names: Jarvis
+        given-names: Albert
+      - family-names: Ross
+        given-names: Shane D.
+    year: 2025
+  - type: article
+    title: "Ridge-based vessel segmentation in color images of the retina"
+    authors:
+      - family-names: Staal
+        given-names: Joes
+      - family-names: Abràmoff
+        given-names: Michael D.
+      - family-names: Niemeijer
+        given-names: Meindert
+      - family-names: Viergever
+        given-names: Max A.
+      - family-names: van Ginneken
+        given-names: Bram
+    journal: "IEEE Transactions on Medical Imaging"
+    year: 2004

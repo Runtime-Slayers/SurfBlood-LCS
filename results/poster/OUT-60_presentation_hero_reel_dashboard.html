@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SurfBlood-LCS Hero Poster</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:1100px;margin:0 auto;padding:24px;background:#0f172a;color:#e2e8f0}
+h1{color:#38bdf8;margin-bottom:4px} .sub{color:#94a3b8;margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.card{background:#1e293b;border-radius:12px;padding:16px;border:1px solid #334155}
+.card img{width:100%;border-radius:8px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:6px;border-bottom:1px solid #334155;text-align:right} th:first-child,td:first-child{text-align:left}
+.badge{display:inline-block;background:#0284c7;color:#fff;padding:2px 8px;border-radius:6px;font-size:12px}
+</style></head><body>
+<h1>SurfBlood-LCS <span class="badge">SMOKE</span></h1>
+<p class="sub">Surfing Bloodstream "Space Highways" via Variable-Throttle RL, Controlled FTLE (cFTLE), Blender-Free CAD & FDA/ICNIRP Magnetic Safety</p>
+<div class="grid">
+  <div class="card"><h3>Hero Coast vs. Fight (OUT-26)</h3><img src="../figures/OUT-26_traj_double_gyre_coast_vs_fight.png"></div>
+  <div class="card"><h3>Passive vs. Active cFTLE (OUT-31)</h3><img src="../figures/OUT-31_cftle_active_vs_passive_overlay.png"></div>
+  <div class="card"><h3>Magpylib 3D Field (OUT-50)</h3><img src="../figures/OUT-50_emag_magpylib_bfield_3d_slices.png"></div>
+  <div class="card"><h3>FDA/ICNIRP dB/dt Audit (OUT-51)</h3><img src="../figures/OUT-51_safety_dbdt_fda_icnirp_audit.png"></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Benchmark Summary [SMOKE — replace with 10-seed Colab runs]</h3>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>policy</th>
+      <th>mode_tag</th>
+      <th>arrival_pct</th>
+      <th>mean_reward</th>
+      <th>median_time_s</th>
+      <th>mean_joule_proxy</th>
+      <th>mean_throttle</th>
+      <th>duty_cycle_pct</th>
+      <th>peak_dbdt_T_s</th>
+      <th>vec_rms_dbdt_T_s</th>
+      <th>scalar_rms_dbdt_T_s</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Passive</td>
+      <td>SMOKE</td>
+      <td>0.0</td>
+      <td>0.04</td>
+      <td>20.0</td>
+      <td>0.00</td>
+      <td>0.000</td>
+      <td>0.0</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>Greedy</td>
+      <td>SMOKE</td>
+      <td>100.0</td>
+      <td>-14.82</td>
+      <td>6.7</td>
+      <td>107.20</td>
+      <td>1.000</td>
+      <td>100.0</td>
+      <td>25.13</td>
+      <td>25.13</td>
+      <td>17.77</td>
+    </tr>
+    <tr>
+      <td>V-RACER_Proxy</td>
+      <td>SMOKE</td>
+      <td>0.0</td>
+      <td>-142.83</td>
+      <td>20.0</td>
+      <td>320.00</td>
+      <td>1.000</td>
+      <td>100.0</td>
+      <td>25.13</td>
+      <td>25.13</td>
+      <td>17.77</td>
+    </tr>
+    <tr>
+      <td>DiscreteLoss_MPC</td>
+      <td>SMOKE</td>
+      <td>100.0</td>
+      <td>6.54</td>
+      <td>8.3</td>
+      <td>68.84</td>
+      <td>0.720</td>
+      <td>100.0</td>
+      <td>13.03</td>
+      <td>13.03</td>
+      <td>9.21</td>
+    </tr>
+    <tr>
+      <td>PPO_VarThrottle</td>
+      <td>SMOKE</td>
+      <td>0.0</td>
+      <td>-10.68</td>
+      <td>20.0</td>
+      <td>26.94</td>
+      <td>0.279</td>
+      <td>55.5</td>
+      <td>5.00</td>
+      <td>2.40</td>
+      <td>1.70</td>
+    </tr>
+    <tr>
+      <td>SAC_VarThrottle</td>
+      <td>SMOKE</td>
+      <td>100.0</td>
+      <td>27.12</td>
+      <td>14.1</td>
+      <td>3.51</td>
+      <td>0.093</td>
+      <td>11.3</td>
+      <td>2.16</td>
+      <td>0.73</td>
+      <td>0.52</td>
+    </tr>
+    <tr>
+      <td>TD3_VarThrottle</td>
+      <td>SMOKE</td>
+      <td>0.0</td>
+      <td>-8.79</td>
+      <td>20.0</td>
+      <td>19.23</td>
+      <td>0.223</td>
+      <td>42.0</td>
+      <td>4.63</td>
+      <td>1.96</td>
+      <td>1.39</td>
+    </tr>
+    <tr>
+      <td>SurfHeuristic_Ref</td>
+      <td>SMOKE</td>
+      <td>0.0</td>
+      <td>-30.20</td>
+      <td>20.0</td>
+      <td>80.43</td>
+      <td>0.459</td>
+      <td>78.0</td>
+      <td>17.99</td>
+      <td>7.64</td>
+      <td>5.40</td>
+    </tr>
+  </tbody>
+</table></div>
+</body></html>

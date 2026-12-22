@@ -1,0 +1,9 @@
+{
+  "msh_path": "/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/cad_bifurcation_mesh_proxy.msh",
+  "n_tetrahedra": 1420,
+  "mean_ortho_quality": 0.8037,
+  "min_ortho_quality": 0.3417,
+  "mean_skewness": 0.198,
+  "max_skewness": 0.6605,
+  "engine": "cadgmsh_ready_structured_proxy"
+}

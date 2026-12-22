@@ -1,0 +1,5 @@
+nx,ny,grid_points,runtime_ms,backend,closed_loop_10hz_ok
+21,11,231,2.66,numbacs_available_rk4_exit,True
+41,21,861,5.22,numbacs_available_rk4_exit,True
+81,41,3321,14.53,numbacs_available_rk4_exit,True
+121,61,7381,27.05,numbacs_available_rk4_exit,True

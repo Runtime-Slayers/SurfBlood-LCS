@@ -1,0 +1,5 @@
+id,name,stl_path,step_path,step_status,valid,n_triangles,volume_mm3,bbox_mm,clearance_ratio,internal_fluid_vol_uL,parent_r_mm,daughter_r_mm,wall_thickness_ok,priming_volume_uL,total_channel_length_mm,channel_edges,roi_diameter_mm,objective_bore_mm
+CAD-01,Helical ABF Microrobot (1000x display scale),/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/cad_abf_microrobot_assembly.stl,,fallback_stl_only,True,1792,17.214,"[11.921, 3.0, 3.0]",0.3,,,,,,,,,
+CAD-02,Murray's-Law Bifurcation Microfluidic Chip & PDMS Mold,/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/cad_bifurcation_chip_and_mold.stl,,fallback_stl_only,True,892,3879.18,,,194.43,1.2,0.952,True,,,,,
+CAD-03,Extruded DRIVE Retinal Capillary Phantom,/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/cad_drive_retinal_phantom.stl,,fallback_stl_only,True,1452,5234.86,,,,,,,28.25,66.64,15.0,,
+CAD-04,3-Axis Helmholtz / 8-Coil Manipulation Rig,/Users/saranboddu/Desktop/Amrita/Extra/AortaDrift/results/cad/cad_coil_rig_assembly.stl,,fallback_stl_only,True,6528,441499.6,,,,,,,,,,100.0,32.0

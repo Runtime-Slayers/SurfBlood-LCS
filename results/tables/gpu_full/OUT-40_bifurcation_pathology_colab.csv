@@ -1,0 +1,5 @@
+variant,arrival_pct,mean_joule_proxy,duty_cycle_pct
+Healthy,100.0,8.022,99.61
+Stenosis_40pct,100.0,8.175,99.31
+Aneurysm_35pct,100.0,8.014,98.7
+High_HR_Pulsatility,100.0,8.584,98.81

@@ -1,0 +1,10 @@
+env_name,L_m,U_m_s,f_hz,Re,Wo,St,Pe,hematocrit,wall_model,rheology_model,notes
+double_gyre,0.001,0.001,0.1,0.265,0.204025,2.5e-07,100000.0,0.45,rigid,newtonian,Canonical time-periodic vortex benchmark (div v = 0 exact)
+pulsatile_bifurcation,0.006,0.15,1.1764705882352942,238.5,4.198795,6.25e-06,90000000.0,0.45,rigid,newtonian,Murray's-law fork with sinus recirculation; Newtonian rigid-wall baseline
+retinal_DRIVE,4.4e-05,0.007477566461008569,1.1764705882352942,0.087188,0.030791,4.249e-05,32901.29,0.45,rigid,newtonian,DRIVE Poiseuille retinal capillary graph (2D projection w/ parabolic profile)
+retinal_STARE,4.4e-05,0.006139221500753846,1.1764705882352942,0.071583,0.030791,3.488e-05,27012.57,0.45,rigid,newtonian,STARE Poiseuille retinal capillary graph (2D projection w/ parabolic profile)
+retinal_CHASE_DB1,4.4e-05,0.008727122039456777,1.1764705882352942,0.101758,0.030791,4.959e-05,38399.34,0.45,rigid,newtonian,CHASE_DB1 Poiseuille retinal capillary graph (2D projection w/ parabolic profile)
+retinal_HRF,4.4e-05,0.00989604590049641,1.1764705882352942,0.115388,0.030791,5.623e-05,43542.6,0.45,rigid,newtonian,HRF Poiseuille retinal capillary graph (2D projection w/ parabolic profile)
+retinal_FIVES_DR,4.4e-05,0.004594554766846017,1.1764705882352942,0.053573,0.030791,2.611e-05,20216.04,0.45,rigid,newtonian,FIVES_DR Poiseuille retinal capillary graph (2D projection w/ parabolic profile)
+retinal_FIVES_AMD,4.4e-05,0.005350113783043809,1.1764705882352942,0.062382,0.030791,3.04e-05,23540.5,0.45,rigid,newtonian,FIVES_AMD Poiseuille retinal capillary graph (2D projection w/ parabolic profile)
+retinal_FIVES_Glaucoma,4.4e-05,0.00419302005821783,1.1764705882352942,0.048891,0.030791,2.382e-05,18449.29,0.45,rigid,newtonian,FIVES_Glaucoma Poiseuille retinal capillary graph (2D projection w/ parabolic profile)

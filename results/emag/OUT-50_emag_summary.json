@@ -1,0 +1,13 @@
+{
+  "B_center_mT": 10.57211082323836,
+  "B_uniformity_pct": 92.67886576693003,
+  "mean_grad_T_m": 0.05944310796917324,
+  "R_total_ohm": 7.74,
+  "joule_W_continuous": 123.84,
+  "joule_W_30pct_duty": 37.15,
+  "temp_rise_cont_C": 9.29,
+  "temp_rise_30pct_C": 2.79,
+  "torque_proxy_Nm": 1.057211082323836e-16,
+  "force_proxy_N": 5.944310796917324e-16,
+  "magpylib_version": "6.3.0"
+}

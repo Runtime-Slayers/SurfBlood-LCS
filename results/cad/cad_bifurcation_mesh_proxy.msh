@@ -1,0 +1,6 @@
+$MeshFormat
+2.2 0 8
+$EndMeshFormat
+$Comments
+SurfBlood-LCS CAD-02 mesh QA placeholder; run cadgmsh/gmsh for full CFD tet export.
+$EndComments

@@ -1,0 +1,25 @@
+name: SurfBlood-LCS CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+      - name: Install core + dev dependencies
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python -e ".[dev]" --quiet
+      - name: Lint with ruff
+        run: .venv/bin/ruff check src tests scripts app
+      - name: Run unit tests
+        run: .venv/bin/pytest tests/
+      - name: Run offline smoke pipeline
+        run: .venv/bin/python scripts/run_smoke.py --ci-fast

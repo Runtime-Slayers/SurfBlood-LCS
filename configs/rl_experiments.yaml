@@ -1,0 +1,55 @@
+# RL agent, reward shaping, and ablation configurations
+
+reward:
+  progress_weight: 6.0
+  arrival_bonus: 25.0
+  time_penalty: 0.04
+  energy_penalty_lambda_E: 0.35     # Penalizes B^2 * dt proxy (Joule heating)
+  pns_penalty_lambda_pns: 0.50      # Penalizes dB/dt excess above safety threshold
+  wall_penalty: 0.15
+  reward_energy_sweep: [0.0, 0.05, 0.2, 0.5, 1.0, 2.0]
+
+observability_modes:
+  - blind_local
+  - eulerian_v
+  - local_ile
+  - ftle_prescan
+  - ftle_oracle
+  - phase_space
+
+algorithms:
+  ppo:
+    learning_rate: 3.0e-4
+    n_steps: 256
+    batch_size: 64
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.2
+    ent_coef: 0.01
+  sac:
+    learning_rate: 3.0e-4
+    buffer_size: 20000
+    batch_size: 64
+    gamma: 0.99
+    tau: 0.005
+    learning_starts: 200
+  td3:
+    learning_rate: 3.0e-4
+    buffer_size: 20000
+    batch_size: 64
+    gamma: 0.99
+    tau: 0.005
+    learning_starts: 200
+  vracer_proxy:
+    # Constant-throttle (u=1) RL baseline representing Amoudruz et al. (2025)
+    fixed_throttle: 1.0
+    learning_rate: 3.0e-4
+  discrete_loss_mpc:
+    # Deterministic shooting/MPC benchmark inspired by Karnakov et al. (arXiv:2506.15902)
+    horizon: 12
+    n_candidates: 24
+    opt_iters: 2
+  swarm_ds_ppo:
+    # Optional Chapter-4 prototype hook (PRE 10.1103/bdjn-fvyd spirit)
+    n_swimmers: 5
+    neighbor_radius: 0.25

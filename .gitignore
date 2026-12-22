@@ -1,0 +1,53 @@
+# Python & envs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*token*
+
+# Raw academic retinal datasets (do NOT redistribute)
+data/raw/
+data/processed/*.npz
+external_refs/
+docs/papers/*.pdf
+
+# Large checkpoints & simulation dumps
+results/models_full/
+results/models_smoke/*.zip
+results/models_smoke/*.pt
+results/logs/*.log
+results/animations/*.mp4
+*.vtk
+*.vtu
+*.h5
+*.hdf5
+*.ckpt
+
+# Keep curated showcase assets tracked
+!results/tables/*.csv
+!results/tables/*.json
+!results/tables/*.tex
+!results/poster/*.html
+
+# OS / IDE / temp
+.DS_Store
+.ipynb_checkpoints/
+*.swp
+*~
+FTLE Microrobot RL Research Blueprint.docx
+colab_results/
+kaggle_results/
+kaggle_run/surfblood_stage2_3.py

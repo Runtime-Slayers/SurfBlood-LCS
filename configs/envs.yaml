@@ -1,0 +1,66 @@
+# Environment physics configs (smoke vs full PhD runs)
+
+double_gyre:
+  A: 0.1
+  epsilon: 0.25
+  omega: 0.6283185307179586  # 2*pi/10 -> T_cycle = 10.0
+  x_bounds: [0.0, 2.0]
+  y_bounds: [0.0, 1.0]
+  dt: 0.1
+  max_steps: 200
+  swim_speed_max: 0.22
+  goal_radius: 0.08
+  start_xy: [0.25, 0.25]
+  goal_xy: [1.75, 0.75]
+  characteristic_length_m: 0.001
+  characteristic_velocity_m_s: 0.001
+
+bifurcation:
+  parent_diameter_mm: 6.0
+  daughter_ratio: 0.7937     # Murray's law: r1^3 = r2^3 + r3^3 -> r2 = r1 / 2^(1/3)
+  branch_angle_deg: 32.0
+  cardiac_period_s: 0.85     # ~70.6 bpm
+  mean_inlet_velocity_m_s: 0.15
+  pulsatility_index: 0.8
+  womersley_harmonics: 3
+  sinus_expansion: 0.22
+  stenosis_fraction: 0.0     # 0.0 healthy, >0 stenotic variant
+  aneurysm_bulge: 0.0        # 0.0 healthy, >0 aneurysmal variant
+  length_mm: 24.0
+  width_mm: 16.0
+  dt: 0.02
+  max_steps: 220
+  swim_speed_max: 0.12
+  target_branch: "upper"
+  goal_radius_mm: 1.0
+
+retinal_graph:
+  domain_size_um: 1000.0
+  parent_inlet_pressure_Pa: 400.0
+  outlet_pressure_Pa: 0.0
+  cardiac_period_s: 0.85
+  pulsatility_index: 0.35
+  parabolic_depth_profile: true
+  dt: 0.02
+  max_steps: 250
+  swim_speed_max: 0.35
+  rbc_noise_base: 0.03
+  noise_scales_sweep: [0, 1, 2, 5, 10, 15, 20, 25, 30]
+
+smoke:
+  grid_nx: 41
+  grid_ny: 21
+  rl_timesteps: 3000
+  eval_episodes: 5
+  seeds: [42]
+  noise_scales: [0, 5, 20]
+  dpi: 130
+
+full:
+  grid_nx: 201
+  grid_ny: 101
+  rl_timesteps: 250000
+  eval_episodes: 200
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  noise_scales: [0, 1, 2, 5, 10, 15, 20, 25, 30]
+  dpi: 300

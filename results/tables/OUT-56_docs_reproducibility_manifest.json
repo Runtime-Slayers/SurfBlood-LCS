@@ -1,0 +1,14 @@
+{
+  "project": "SurfBlood-LCS",
+  "mode": "SMOKE",
+  "python": "3.12.11",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "seeds": [
+    42
+  ],
+  "rl_timesteps": 2000,
+  "eval_episodes": 5,
+  "cad_engine": "fallback_stl_only",
+  "magpylib_version": "6.3.0",
+  "note": "Replace with full 10-seed Colab run values before thesis submission."
+}
