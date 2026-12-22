@@ -47,15 +47,15 @@ All smoke-generated artifacts below carry the `[SMOKE]` tag until replaced by fu
 | OUT-41 | `OUT-41_eval_actuator_latency_and_lag.png` | `results/figures/` | Generated `[SMOKE]` |
 | OUT-42 | `OUT-42_eval_stepout_frequency_clip.png` | `results/figures/` | Generated `[SMOKE]` |
 | OUT-43 | `OUT-43_eval_multirobot_swarm_preview.{png,csv}` | `results/{figures,tables}/` | Generated `[SMOKE]` |
-| OUT-44 | `cad_abf_microrobot_assembly.stl` + `OUT-44_*.png` | `results/{cad,figures}/` | Generated `[SMOKE]` |
+| OUT-44 | `models/cad01_abf_default_display_mm.stl` + `OUT-44_*.png` | `results/{cad,figures}/` | Generated |
 | OUT-45 | `OUT-45_cad_abf_pitch_drag_tradeoff.{png,csv}` | `results/{figures,tables}/` | Generated `[SMOKE]` |
-| OUT-46 | `cad_bifurcation_chip_and_mold.stl` + `OUT-46_*.png` | `results/{cad,figures}/` | Generated `[SMOKE]` |
-| OUT-47 | `cad_drive_retinal_phantom.stl` + `OUT-47_*.png` | `results/{cad,figures}/` | Generated `[SMOKE]` |
-| OUT-48 | `cad_coil_rig_assembly.stl` + `OUT-48_*.png` | `results/{cad,figures}/` | Generated `[SMOKE]` |
-| OUT-49 | `OUT-49_cad_gmsh_mesh_quality_report.{png,json}` + `.msh` | `results/{figures,tables,cad}/` | Generated `[SMOKE]` |
+| OUT-46 | `models/cad02_pdms_mold.stl` + `OUT-46_*.png` | `results/{cad,figures}/` | Generated |
+| OUT-47 | `models/cad03_drive_phantom_block.stl` + `OUT-47_*.png` | `results/{cad,figures}/` | Generated |
+| OUT-48 | `models/cad04_coil_rig_full.stl` + `OUT-48_*.png` | `results/{cad,figures}/` | Generated |
+| OUT-49 | `OUT-49_cad_gmsh_mesh_quality_report.{png,json}` + `meshes/cad02_*.msh` | `results/{figures,tables,cad}/` | Generated |
 | OUT-50 | `OUT-50_emag_magpylib_bfield_3d_slices.png` + summary JSON | `results/{figures,emag}/` | Generated `[SMOKE]` |
 | OUT-51 | `OUT-51_safety_dbdt_fda_icnirp_audit.{png,csv}` | `results/{figures,tables}/` | Generated `[SMOKE]` |
-| OUT-52 | `OUT-52_safety_joule_heat_and_coil_fem.png` + CAD-05 macro | `results/{figures,cad}/` | Generated `[SMOKE]` |
+| OUT-52 | `OUT-52_safety_joule_heat_and_coil_fem.png` + `models/cad05_freecad_fem_macro.py` | `results/{figures,cad}/` | Generated |
 | OUT-53 | `OUT-53_stats_hypothesis_tests_table.csv` | `results/tables/` | Generated `[SMOKE]` |
 | OUT-54 | `OUT-54_data_benchmark_summary_master.{csv,json}` | `results/tables/` | Generated `[SMOKE]` |
 | OUT-55 | `OUT-55_replay_bundle.npz` | `results/data/` | Generated `[SMOKE]` |

@@ -59,8 +59,8 @@ def load_stl_mesh(stl_path_str: str) -> tuple[np.ndarray, np.ndarray, np.ndarray
         vals = struct.unpack_from("<12fH", data, off)
         tris[i] = np.array(vals[3:12], dtype=np.float32).reshape(3, 3)
         off += 50
-    if n > 2500:
-        idx = np.linspace(0, n - 1, 2500, dtype=int)
+    if n > 6000:
+        idx = np.linspace(0, n - 1, 6000, dtype=int)
         tris = tris[idx]
     verts = tris.reshape(-1, 3)
     m = tris.shape[0]
@@ -205,10 +205,10 @@ with tabs[4]:
 with tabs[5]:
     st.subheader("Interactive 3D Blender-Free CAD Assemblies & FDA/ICNIRP dB/dt Meter")
     cad_options = {
-        "CAD-01: Helical ABF Microrobot (1000×)": (CAD_DIR / "cad_abf_microrobot_assembly.stl", "#0284c7"),
-        "CAD-02: Murray's-Law Bifurcation Chip & Mold": (CAD_DIR / "cad_bifurcation_chip_and_mold.stl", "#16a34a"),
-        "CAD-03: Extruded DRIVE Retinal Phantom": (CAD_DIR / "cad_drive_retinal_phantom.stl", "#e11d48"),
-        "CAD-04: 3-Axis Helmholtz / 8-Coil Rig": (CAD_DIR / "cad_coil_rig_assembly.stl", "#7c3aed"),
+        "CAD-01: Helical ABF Microrobot (1000×)": (CAD_DIR / "models" / "cad01_abf_default_display_mm.stl", "#0284c7"),
+        "CAD-02: Murray's-Law Bifurcation Chip & Mold": (CAD_DIR / "models" / "cad02_pdms_mold.stl", "#16a34a"),
+        "CAD-03: Extruded DRIVE Retinal Phantom": (CAD_DIR / "models" / "cad03_drive_phantom_block.stl", "#e11d48"),
+        "CAD-04: 3-Axis Helmholtz / 8-Coil Rig": (CAD_DIR / "models" / "cad04_coil_rig_full.stl", "#7c3aed"),
     }
     chosen_cad = st.selectbox("Inspect 3D STL Assembly (rotate, zoom, pan!)", list(cad_options.keys()))
     stl_file, col_hex = cad_options[chosen_cad]
