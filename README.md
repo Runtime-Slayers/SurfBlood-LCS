@@ -213,22 +213,22 @@ uv pip install --python .venv/bin/python -e ".[dev,data]"
 .venv/bin/python scripts/fetch_data.py --synthetic-only
 .venv/bin/pytest tests/                     # 18/18 passing
 .venv/bin/python scripts/run_smoke.py       # offline smoke generator (OUT-01..OUT-60)
-.venv/bin/python study_pdfs/build_pdfs.py   # builds all 7 Study PDFs (Vol 01..Vol 07)
+.venv/bin/python scripts/build_study_pdfs.py  # builds all 7 Study PDFs directly in study_pdfs/
 .venv/bin/streamlit run app/Home.py         # launches 8-tab interactive lab + 3D CAD viewer
 ```
 
 ---
 
-## 7. Team Study PDF Library (`results/study_pdfs/`, 7 Volumes)
+## 7. Team Study PDF Library (`study_pdfs/`, 7 PDFs — Zero `.py` Files Inside)
 | Volume | PDF File | Contents |
 | --- | --- | --- |
-| **Vol 01** | [`Vol_01_Kayaking_Through_Rapids_Intuition_Glossary.pdf`](results/study_pdfs/Vol_01_Kayaking_Through_Rapids_Intuition_Glossary.pdf) | Plain-language analogies, glossary, `FIG-29` graphical abstract |
-| **Vol 02** | [`Vol_02_Deep_Dive_Amoudruz_2025_ABF_DPD.pdf`](results/study_pdfs/Vol_02_Deep_Dive_Amoudruz_2025_ABF_DPD.pdf) | ABF physics, Mirheo DPD, V-RACER, real `DRIVE`/`CHASE_DB1` masks |
-| **Vol 03** | [`Vol_03_Shadden_Taylor_2008_LCS_Math.pdf`](results/study_pdfs/Vol_03_Shadden_Taylor_2008_LCS_Math.pdf) | Cauchy-Green tensor, FTLE exit-time math, LAVD/TRA |
-| **Vol 04** | [`Vol_04_2024_2026_Frontier_Novelty_Blueprint.pdf`](results/study_pdfs/Vol_04_2024_2026_Frontier_Novelty_Blueprint.pdf) | Exact neural `cFTLE`, MPC `2506.15902`, 4-paper PhD arc |
-| **Vol 05** | [`Vol_05_Hands_On_Code_CAD_Colab_Playbook.pdf`](results/study_pdfs/Vol_05_Hands_On_Code_CAD_Colab_Playbook.pdf) | Gymnasium MDP, SB3 tuning, CAD/Magpylib & 5-axis radar |
-| **Vol 06** | [`Vol_06_Safety_Translation_40Q_Viva_Bank.pdf`](results/study_pdfs/Vol_06_Safety_Translation_40Q_Viva_Bank.pdf) | FDA/ICNIRP safety math + **40-Question Viva Bank** |
-| **Vol 07** | [`Vol_07_Complete_Output_Atlas_CAD_and_GPU_Results_Guide.pdf`](results/study_pdfs/Vol_07_Complete_Output_Atlas_CAD_and_GPU_Results_Guide.pdf) | **Complete visual guide** to Series A–F, GPU tables & 3D CAD renders |
+| **Vol 01** | [`Vol_01_Kayaking_Through_Rapids_Intuition_Glossary.pdf`](study_pdfs/Vol_01_Kayaking_Through_Rapids_Intuition_Glossary.pdf) | Plain-language analogies, glossary, `FIG-29` graphical abstract |
+| **Vol 02** | [`Vol_02_Deep_Dive_Amoudruz_2025_ABF_DPD.pdf`](study_pdfs/Vol_02_Deep_Dive_Amoudruz_2025_ABF_DPD.pdf) | ABF physics, Mirheo DPD, V-RACER, real `DRIVE`/`CHASE_DB1` masks |
+| **Vol 03** | [`Vol_03_Shadden_Taylor_2008_LCS_Math.pdf`](study_pdfs/Vol_03_Shadden_Taylor_2008_LCS_Math.pdf) | Cauchy-Green tensor, FTLE exit-time math, LAVD/TRA |
+| **Vol 04** | [`Vol_04_2024_2026_Frontier_Novelty_Blueprint.pdf`](study_pdfs/Vol_04_2024_2026_Frontier_Novelty_Blueprint.pdf) | Exact neural `cFTLE`, MPC `2506.15902`, 4-paper PhD arc |
+| **Vol 05** | [`Vol_05_Hands_On_Code_CAD_Colab_Playbook.pdf`](study_pdfs/Vol_05_Hands_On_Code_CAD_Colab_Playbook.pdf) | Gymnasium MDP, SB3 tuning, CAD/Magpylib & 5-axis radar |
+| **Vol 06** | [`Vol_06_Safety_Translation_40Q_Viva_Bank.pdf`](study_pdfs/Vol_06_Safety_Translation_40Q_Viva_Bank.pdf) | FDA/ICNIRP safety math + **40-Question Viva Bank** |
+| **Vol 07** | [`Vol_07_Complete_Output_Atlas_CAD_and_GPU_Results_Guide.pdf`](study_pdfs/Vol_07_Complete_Output_Atlas_CAD_and_GPU_Results_Guide.pdf) | **Complete visual guide** to Series A–F, GPU tables & 3D CAD renders |
 
 ---
 
@@ -279,11 +279,11 @@ SurfBlood-LCS/
 │   ├── run_smoke.py                  # Complete offline smoke pipeline
 │   ├── build_notebooks.py            # Generates & validates notebooks 00_-05_
 │   ├── build_kaggle_bundle.py        # Builds unattended Kaggle GPU Stage 2-3 bundle
+│   ├── build_study_pdfs.py           # Compiles Vol 01..Vol 07 PDFs into study_pdfs/
 │   ├── push_check.py                 # Secret scan, size check, notebook JSON & PDF audit
 │   ├── colab_stage2/                 # Real masks, noise curriculum, neural cFTLE, pathology, GIF
 │   └── colab_stage3/                 # 55-image novel scientific atlas (FIG-01..FIG-55)
-├── study_pdfs/
-│   └── build_pdfs.py                 # Compiles Vol 01 through Vol 07 PDFs with live figures
+├── study_pdfs/                       # 7 compiled PDFs directly here (Vol 01..Vol 07, zero .py!)
 ├── tests/                            # 18 pytest checks (flow invariants, Gym API, FTLE, CAD, dB/dt)
 ├── docs/                             # PROJECT_STATE, DECISIONS, LITERATURE_MATRIX, SAFETY_NOTES, MANIFEST
 ├── data/processed/splits.json        # Dataset provenance & checksum metadata (raw data gitignored)
@@ -293,7 +293,6 @@ SurfBlood-LCS/
     ├── figures/                      # Base OUT-01..52 PNGs + CAD_4panel_solid_showcase.png
     │   └── atlas_55/                 # 55 distinct novel scientific PNGs (FIG-01..FIG-55)
     ├── gpu_stage2/                   # Real retinal masks, neural cFTLE, noise recovery & OUT-26 GIF
-    ├── study_pdfs/                   # 7 illustrated Study PDFs (Vol 01..Vol 07)
     ├── tables/gpu_full/              # 16 verified Tesla T4 GPU CSV/JSON result tables
     ├── data/OUT-55_replay_bundle.npz # Precomputed zero-compute Streamlit replay cache
     └── poster/                       # OUT-60 single-page HTML executive poster

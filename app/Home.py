@@ -22,7 +22,7 @@ STAGE2_FIG = RESULTS / "gpu_stage2" / "figures"
 TAB_DIR = RESULTS / "tables"
 GPU_TAB = TAB_DIR / "gpu_full"
 CAD_DIR = RESULTS / "cad"
-PDF_DIR = RESULTS / "study_pdfs"
+PDF_DIR = REPO_ROOT / "study_pdfs"
 REPLAY_PATH = RESULTS / "data" / "OUT-55_replay_bundle.npz"
 
 st.set_page_config(page_title="SurfBlood-LCS Interactive Lab", layout="wide")

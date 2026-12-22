@@ -50,10 +50,10 @@ def main() -> None:
         except Exception as exc:
             errors.append(f"Invalid notebook JSON {nb.name}: {exc}")
 
-    # Verify study PDFs (6 core + Vol 07 Atlas Guide = 7)
-    pdfs = sorted((REPO_ROOT / "results" / "study_pdfs").glob("*.pdf"))
+    # Verify study PDFs (7 PDFs live directly in study_pdfs/ with zero .py files)
+    pdfs = sorted((REPO_ROOT / "study_pdfs").glob("*.pdf"))
     if len(pdfs) < 6:
-        errors.append(f"Expected >= 6 study PDFs in results/study_pdfs/, found {len(pdfs)}")
+        errors.append(f"Expected >= 6 study PDFs in study_pdfs/, found {len(pdfs)}")
 
     if errors:
         print("[push_check] FAILED:")

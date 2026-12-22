@@ -17,7 +17,8 @@ from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, S
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 FIG_DIR = REPO_ROOT / "results" / "figures"
-OUT_DIR = REPO_ROOT / "results" / "study_pdfs"
+OUT_DIR = REPO_ROOT / "study_pdfs"
+RESULTS_PDF_DIR = REPO_ROOT / "results" / "study_pdfs"
 
 VIVA_40_QA = [
     ("Q01. Why can't we just fight blood flow at full magnetic power?", "Full continuous thrust wastes Joule energy (I^2 R), heats coils, and pushes 1 kHz / 4 mT peak dB/dt to 25.13 T/s (above legacy 20 T/s normal mode)."),
