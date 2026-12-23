@@ -16,7 +16,7 @@ jobs:
       - name: Install core + dev dependencies
         run: |
           uv venv --python 3.12 .venv
-          uv pip install --python .venv/bin/python -e ".[dev]" pytest-cov trimesh --quiet
+          uv pip install --python .venv/bin/python -e ".[dev]" pytest-cov trimesh gmsh --quiet
       - name: Lint with ruff
         run: .venv/bin/ruff check src tests scripts app
       - name: Run unit tests with coverage
